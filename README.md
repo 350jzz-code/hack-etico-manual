@@ -1,0 +1,16 @@
+# Manual hack_ETICO
+
+Curso de iniciación al hacking ético y la ciberseguridad, pensado para empezar desde cero.
+
+🔗 **Sitio publicado:** https://350jzz-code.github.io/hack-etico-manual/
+
+## Contenido
+8 capítulos, navegables por pestañas:
+1. Punto de partida: ética, reglas y método
+2. Redes
+3. Linux y terminal
+4. Seguridad web en laboratorio
+5. OSINT y tu huella digital
+6. Proteger móvil, cuentas y datos
+7. IA y ciberseguridad
+8. Actualidad y contexto
