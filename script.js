@@ -25,6 +25,11 @@ document.addEventListener("DOMContentLoaded", function () {
     el.addEventListener("click", function () { showTab(el.dataset.goto); });
   });
 
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (panels.some(function (p) { return p.id === id; })) showTab(id, false);
+  });
+
   var initial = (location.hash || "").replace("#", "");
   var valid = panels.some(function (p) { return p.id === initial; });
   showTab(valid ? initial : "inicio", false);

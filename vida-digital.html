@@ -10,7 +10,7 @@
 
 <header class="site-hero">
   <h1>Tu vida digital</h1>
-  <p>Curso personal y de casa · diciembre de 2026</p>
+  <p>Curso personal y de casa · versión 2 · diciembre de 2026</p>
   <p class="courses"><a href="index.html">Manual 1 · Básico</a><a href="vida-digital.html" aria-current="page">Tu vida digital</a><a href="manual-2.html">Manual 2 · Avanzado</a></p>
 </header>
 
@@ -28,107 +28,125 @@
 <main>
 <section id="inicio" class="tab-panel active">
 
-<p style="color:#e6edf3"><i>Curso personal y de casa · diciembre de 2026</i></p>
-<p style="color:#e6edf3">Este curso está entre el manual básico y el avanzado. No ataca nada: sirve para proteger tu Mac, tus cuentas, el iPhone, tu casa, tu familia y tus gestiones. Cada módulo dura 45-60 minutos. Regla previa: <b>antes de activar una protección, guarda sus códigos de recuperación</b> fuera del aparato que proteges. Aquí no se escribe ninguna contraseña.</p>
+<p style="color:#e6edf3"><i>Curso personal y de casa · versión 2 · diciembre de 2026</i></p>
+<p style="color:#e6edf3">Este curso va entre el manual básico y el avanzado. No ataca nada: sirve para proteger tu Mac, tus cuentas, el iPhone, tu casa, tu familia y tus gestiones.</p>
 <h2 style="color:#9db8ff">Cómo usarlo</h2>
-<p style="color:#e6edf3">Haz un módulo por semana, en orden. Marca cada casilla solo cuando lo hayas comprobado. Si un menú no está donde se indica, usa el buscador de Ajustes: Apple los mueve entre versiones.</p>
+<p style="color:#e6edf3">Cada paso dice <b>qué</b> hacer, <b>por qué</b>, <b>cómo</b> y <b>cómo comprobarlo</b>. Un módulo puede llevar una o dos sesiones. Marca una casilla solo cuando lo hayas visto con tus ojos, no porque creas que ya estaba.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Antes de tocar nada</b></p><p style="color:#e6edf3">Guarda los códigos de recuperación fuera del aparato que proteges, cambia una cosa cada vez y apunta qué cambiaste. Aquí no se escribe ninguna contraseña.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Cómo se usa la Terminal en este curso</b></p><p style="color:#e6edf3">Está en Aplicaciones &gt; Utilidades &gt; Terminal. Escribes una línea, pulsas Intro y lees la respuesta. Los comandos de este curso solo <b>leen</b>: no cambian nada y ninguno pide contraseña.</p></td></tr></table><p></p>
 <h2 style="color:#9db8ff">Índice</h2><ul><li style="color:#8ea2ff">Módulo 1 — Este Mac</li><li style="color:#5ecfe0">Módulo 2 — Tus cuentas</li><li style="color:#b79cf0">Módulo 3 — El iPhone</li><li style="color:#ff8b98">Módulo 4 — La casa y las copias</li><li style="color:#6fd89b">Módulo 5 — Familia y estafas</li><li style="color:#f5b041">Módulo 6 — Ciudadano y trabajo</li><li style="color:#6fb8e6">Hoja de emergencia</li></ul>
 </section>
 <section id="p1" class="tab-panel"><h1 style="color:#8ea2ff">Módulo 1 — Este Mac</h1>
-<h2 style="color:#8ea2ff">Concepto</h2>
-<p style="color:#e6edf3">Las actualizaciones cierran fallos ya conocidos. En diciembre de 2026 Apple corrigió en macOS 27.3, 26.7.4 y 15.8.4 (e iOS 27.3) un fallo que afectaba a la clave del llavero. Tres capas más: cifrado del disco (FileVault), cortafuegos y copia de seguridad.</p>
-<h2 style="color:#8ea2ff">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Haz primero una copia con Time Machine en un disco externo.</li>
-<li style="color:#e6edf3">Ajustes del Sistema &gt; General &gt; Actualización de software: instala lo pendiente.</li>
-<li style="color:#e6edf3">Busca «FileVault» en Ajustes (Privacidad y seguridad) y actívalo. Guarda el modo de recuperación.</li>
-<li style="color:#e6edf3">Busca «Cortafuegos» en Ajustes y actívalo.</li>
-<li style="color:#e6edf3">En General &gt; Compartir, apaga lo que no uses y cambia el nombre del equipo y el nombre de host local por uno tuyo y neutro.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ El sistema dice que está al día</p><p style="color:#e6edf3">☐ FileVault y cortafuegos aparecen activados</p><p style="color:#e6edf3">☐ He restaurado un archivo de prueba desde la copia</p><p style="color:#e6edf3">☐ El nombre del equipo ya no es el de una red ajena</p></td></tr></table><p></p>
-<h2 style="color:#8ea2ff">Defensa y siguiente paso</h2>
-<p style="color:#e6edf3">Actualizaciones automáticas activadas. Siguiente: tus cuentas.</p>
+<h2 style="color:#8ea2ff">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">Aquí están tus documentos, tu correo abierto y tus claves guardadas. Hay cuatro riesgos: un fallo sin parchear, un robo o pérdida, una conexión que entra sin que quieras y un disco que muere.</p>
+<h2 style="color:#8ea2ff">1.1 Copia de seguridad (lo primero)</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> es lo que te salva si una actualización, un cifrado o un error salen mal.</p>
+<p style="color:#e6edf3"><b>Cómo:</b> conecta un disco externo y ve a Ajustes del Sistema &gt; General &gt; Time Machine. Añade el disco y activa el cifrado de la copia.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> crea un archivo de prueba, espera a que haya copia, bórralo y recupéralo con «Explorar copias de Time Machine». Si no lo has recuperado nunca, no sabes si tienes copia.</p>
+<h2 style="color:#8ea2ff">1.2 Actualizaciones</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> un parche cierra un fallo que ya es público. En diciembre de 2026 Apple corrigió uno que afectaba a la clave del llavero (macOS 27.3, 26.7.4 y 15.8.4; iOS 27.3).</p>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes del Sistema &gt; General &gt; Actualización de software. Activa también las automáticas (botón de información junto a «Actualizaciones automáticas»).</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> los dos primeros comandos de la caja. Actualiza además las apps desde App Store y el navegador.</p>
+<h2 style="color:#8ea2ff">1.3 Cifrado y cortafuegos</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> con FileVault, quien se lleve el Mac apagado no puede leer el disco. El cortafuegos rechaza conexiones entrantes que no esperas; no es un antivirus.</p>
+<p style="color:#e6edf3"><b>Cómo:</b> busca «FileVault» en Ajustes del Sistema y actívalo; guarda el modo de recuperación. Para el otro: Ajustes del Sistema &gt; Red &gt; Firewall (en Macs antiguos, en Privacidad y seguridad).</p>
+<h2 style="color:#8ea2ff">1.4 Nombre del equipo y puertas abiertas</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> el nombre se anuncia en cada red a la que te conectas. Cada servicio compartido es una puerta.</p>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes del Sistema &gt; General &gt; Compartir. Apaga lo que no uses y cambia el nombre del equipo y el nombre de host local por uno neutro (sin tu nombre ni el de tu trabajo). Revisa también General &gt; Ítems de inicio y extensiones.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 Comprobar el Mac sin cambiar nada</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>sw_vers</b></span></p><p style="color:#aab4bf">Muestra la versión de macOS. ProductVersion debe ser la última de tu rama.</p><p><span style="font-family:Courier New;color:#7ee787"><b>softwareupdate --list</b></span></p><p style="color:#aab4bf">Pregunta a Apple si hay algo pendiente. Lo bueno es «No new software available».</p><p><span style="font-family:Courier New;color:#7ee787"><b>fdesetup status</b></span></p><p style="color:#aab4bf">Debe decir «FileVault is On».</p><p><span style="font-family:Courier New;color:#7ee787"><b>/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate</b></span></p><p style="color:#aab4bf">Debe decir que el firewall está «enabled».</p><p><span style="font-family:Courier New;color:#7ee787"><b>spctl --status</b></span></p><p style="color:#aab4bf">«assessments enabled»: macOS revisa las apps antes de abrirlas.</p><p><span style="font-family:Courier New;color:#7ee787"><b>csrutil status</b></span></p><p style="color:#aab4bf">«enabled»: los archivos del sistema están protegidos.</p><p><span style="font-family:Courier New;color:#7ee787"><b>scutil --get LocalHostName</b></span></p><p style="color:#aab4bf">El nombre con el que te ven en la red.</p><p><span style="font-family:Courier New;color:#7ee787"><b>lsof -nP -iTCP -sTCP:LISTEN</b></span></p><p style="color:#aab4bf">Programas de tu usuario esperando conexiones. No todos son malos: busca el nombre de los que no reconozcas.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ He recuperado un archivo desde la copia</p><p style="color:#e6edf3">☐ No quedan actualizaciones pendientes</p><p style="color:#e6edf3">☐ FileVault y firewall confirmados con los comandos</p><p style="color:#e6edf3">☐ El nombre del equipo es neutro</p><p style="color:#e6edf3">☐ No hay nada compartido que no use</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap3" style="color:#7cc4ff">Manual 1, cap. 3: Linux y terminal</a> (qué es un comando y qué es root) · <a href="https://350jzz-code.github.io/hack-etico-manual/manual-2.html#p1" style="color:#7cc4ff">Manual 2, cap. 1: redes y cortafuegos</a> (apartado 6) · <a href="https://350jzz-code.github.io/hack-etico-manual/manual-2.html#p3" style="color:#7cc4ff">Manual 2, cap. 3: persistencia</a> (apartado 4, para revisar qué arranca solo).</p></td></tr></table><p></p>
 </section>
 <section id="p2" class="tab-panel"><h1 style="color:#5ecfe0">Módulo 2 — Tus cuentas</h1>
-<h2 style="color:#5ecfe0">Concepto</h2>
-<p style="color:#e6edf3">La cuenta de correo principal abre todas las demás, porque allí llegan los enlaces para cambiar contraseñas. Una clave distinta por sitio, guardada en un gestor, y segundo factor o llave de acceso.</p>
-<h2 style="color:#5ecfe0">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Haz una lista (sin claves) de tus cuentas importantes: correo, Apple, banco, redes, trabajo.</li>
-<li style="color:#e6edf3">Usa la app Contraseñas de Apple u otro gestor y revisa sus avisos de claves repetidas o filtradas.</li>
-<li style="color:#e6edf3">Activa la verificación en dos pasos, empezando por el correo. Mejor llave de acceso o app de códigos que SMS.</li>
-<li style="color:#e6edf3">Guarda los códigos de recuperación en papel, en casa.</li>
-<li style="color:#e6edf3">Revisa sesiones abiertas y aplicaciones conectadas; cierra las que no reconozcas.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Correo, Apple y banco tienen segundo factor</p><p style="color:#e6edf3">☐ No queda ninguna clave repetida en las importantes</p><p style="color:#e6edf3">☐ Sé dónde están mis códigos de recuperación</p></td></tr></table><p></p>
-<h2 style="color:#5ecfe0">Defensa y siguiente paso</h2>
-<p style="color:#e6edf3">Nadie legítimo te pide un código por teléfono ni por mensaje. Siguiente: el iPhone.</p>
+<h2 style="color:#5ecfe0">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">El correo principal es la llave de todo: allí llegan los enlaces para cambiar contraseñas. Quien entra en tu correo puede ir entrando en lo demás.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Tres palabras</b></p><p style="color:#e6edf3"><b>Gestor de contraseñas:</b> caja fuerte que crea y recuerda claves distintas. <b>Segundo factor:</b> algo más que la clave (una app de códigos, una llave). <b>Llave de acceso (passkey):</b> sustituye a la clave y no se puede teclear en una web falsa.</p></td></tr></table><p></p>
+<h2 style="color:#5ecfe0">2.1 Inventario</h2>
+<p style="color:#e6edf3">Escribe en papel, <b>sin claves</b>: correo, cuenta de Apple, Google, banco, redes sociales, trabajo, compras. Marca las tres que más te dolería perder.</p>
+<h2 style="color:#5ecfe0">2.2 Una clave distinta en cada sitio</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> cuando filtran una web, prueban esa clave en todas las demás.</p>
+<p style="color:#e6edf3"><b>Cómo:</b> abre la app Contraseñas (Mac o iPhone) y mira el apartado de seguridad: avisa de claves repetidas, débiles o filtradas. Cambia primero las de tus tres importantes.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> el apartado ya no avisa en esas tres. Opcional: en haveibeenpwned.com puedes ver en qué filtraciones aparece tu correo (le estás dando tu dirección a ese servicio).</p>
+<h2 style="color:#5ecfe0">2.3 Segundo factor</h2>
+<p style="color:#e6edf3"><b>Cómo (Apple):</b> Ajustes &gt; tu nombre &gt; Inicio de sesión y seguridad. <b>Cómo (Google):</b> abre myaccount.google.com/security-checkup y sigue los avisos. Prefiere llave de acceso o app de códigos al SMS. Guarda los códigos de recuperación en papel.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> entra desde una ventana privada y mira que te pide el segundo factor.</p>
+<h2 style="color:#5ecfe0">2.4 Quién está dentro</h2>
+<p style="color:#e6edf3">Revisa dispositivos con sesión abierta y apps de terceros con acceso; quita lo que no reconozcas. En el correo mira además <b>reenvíos y filtros</b> (en Gmail: Configuración &gt; Ver todos los ajustes): es donde se esconde quien ya ha entrado.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Correo, Apple y banco con segundo factor probado</p><p style="color:#e6edf3">☐ Ninguna clave repetida en las importantes</p><p style="color:#e6edf3">☐ Códigos de recuperación en papel</p><p style="color:#e6edf3">☐ Sin reenvíos, filtros ni dispositivos desconocidos</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Si ves algo que no es tuyo</b></p><p style="color:#e6edf3">Desde un equipo actualizado: cambia la clave, cierra todas las sesiones, quita el reenvío y avisa a tus contactos.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap5" style="color:#7cc4ff">Manual 1, cap. 5: tu huella y las filtraciones</a> (apartado 3) · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap6" style="color:#7cc4ff">Manual 1, cap. 6: cuentas e ingeniería social</a> (apartados 2 y 3) · <a href="https://350jzz-code.github.io/hack-etico-manual/manual-2.html#p5" style="color:#7cc4ff">Manual 2, cap. 5: la nube</a> (identidad y apartado 6).</p></td></tr></table><p></p>
 </section>
 <section id="p3" class="tab-panel"><h1 style="color:#b79cf0">Módulo 3 — El iPhone</h1>
-<h2 style="color:#b79cf0">Concepto</h2>
-<p style="color:#e6edf3">Quien te quita el móvil y ha visto tu código puede intentar quedarse con tus cuentas. La Protección en caso de robo pide Face ID o Touch ID, y a veces una espera, para los cambios delicados.</p>
-<h2 style="color:#b79cf0">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Actualiza: Ajustes &gt; General &gt; Actualización de software.</li>
-<li style="color:#e6edf3">Cambia el código a seis cifras o alfanumérico.</li>
-<li style="color:#e6edf3">Activa la Protección en caso de robo: Ajustes &gt; Face ID y código. En versiones recientes puede estar en Privacidad y seguridad, y quizá ya activada.</li>
-<li style="color:#e6edf3">Comprueba que Buscar mi iPhone está activado y que sabes entrar en icloud.com/find.</li>
-<li style="color:#e6edf3">Revisa permisos de ubicación, micrófono, cámara y fotos.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Protección en caso de robo activada</p><p style="color:#e6edf3">☐ He visto mi iPhone en Buscar desde el Mac</p></td></tr></table><p></p>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Si te lo roban</b></p><p style="color:#e6edf3">Márcalo como perdido desde Buscar o icloud.com/find, llama a tu operadora para bloquear la SIM, avisa al banco y denuncia. No lo quites de tu cuenta.</p></td></tr></table><p></p>
-<h2 style="color:#b79cf0">Siguiente paso</h2>
-<p style="color:#e6edf3">La casa y las copias.</p>
+<h2 style="color:#b79cf0">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">Recibe tus códigos, aprueba pagos y guarda fotos. Quien te lo quita habiendo visto el código puede intentar quedarse con todo.</p>
+<h2 style="color:#b79cf0">3.1 Versión y código</h2>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes &gt; General &gt; Actualización de software. Código de seis cifras como mínimo, mejor alfanumérico (Ajustes &gt; Face ID y código). No lo teclees a la vista.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> Ajustes &gt; General &gt; Información muestra la versión.</p>
+<h2 style="color:#b79cf0">3.2 Protección en caso de robo</h2>
+<p style="color:#e6edf3"><b>Por qué:</b> para cambios delicados exige Face ID y a veces esperar una hora, aunque alguien sepa el código.</p>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes &gt; Face ID y código. En versiones recientes puede estar en Privacidad y seguridad y venir activada.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> vuelve a entrar en ese ajuste y confirma que aparece activada.</p>
+<h2 style="color:#b79cf0">3.3 Encontrarlo y bloquearlo</h2>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes &gt; tu nombre &gt; Buscar &gt; Buscar mi iPhone. <b>Comprobación:</b> desde el Mac, entra en icloud.com/find y localízalo. Haz la prueba de sonido.</p>
+<h2 style="color:#b79cf0">3.4 Quién te ve</h2>
+<p style="color:#e6edf3"><b>Cómo:</b> Ajustes &gt; Privacidad y seguridad &gt; Comprobación de seguridad: revisa con quién compartes ubicación, fotos y accesos. Si temes por tu seguridad, piensa antes de cortar nada, porque la otra persona puede notarlo.</p>
+<p style="color:#e6edf3">Revisa también ubicación, micrófono, cámara y fotos app por app, el Informe de privacidad de las apps y si hay perfiles en General &gt; VPN y gestión de dispositivos que no reconozcas.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ iOS al día</p><p style="color:#e6edf3">☐ Protección en caso de robo activada</p><p style="color:#e6edf3">☐ Lo he localizado desde el Mac</p><p style="color:#e6edf3">☐ Sé qué apps usan ubicación y micrófono</p><p style="color:#e6edf3">☐ No hay perfiles ni accesos desconocidos</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Si te lo roban</b></p><p style="color:#e6edf3">Márcalo como perdido desde Buscar o icloud.com/find, llama a tu operadora para bloquear la SIM, avisa al banco y denuncia. No lo elimines de tu cuenta.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap6" style="color:#7cc4ff">Manual 1, cap. 6: permisos y metadatos</a> (apartados 4 y 5) · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap5" style="color:#7cc4ff">Manual 1, cap. 5: lo que cuenta una foto</a> (apartado 4).</p></td></tr></table><p></p>
 </section>
 <section id="p4" class="tab-panel"><h1 style="color:#ff8b98">Módulo 4 — La casa y las copias</h1>
-<h2 style="color:#ff8b98">Concepto</h2>
-<p style="color:#e6edf3">El router es la puerta de la casa. Y una copia solo vale si se puede recuperar: tres copias, en dos soportes, una fuera de casa.</p>
-<h2 style="color:#ff8b98">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Entra en el router y cambia la clave de administración (no la del wifi, la otra).</li>
-<li style="color:#e6edf3">Wifi en WPA2 o WPA3, con clave larga. Desactiva WPS.</li>
-<li style="color:#e6edf3">Actualiza el router si lo permite y crea una red de invitados para tele, domótica y visitas.</li>
-<li style="color:#e6edf3">Decide qué es irrecuperable (fotos, documentos) y dónde está su segunda y tercera copia.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Clave de administración cambiada</p><p style="color:#e6edf3">☐ WPS desactivado</p><p style="color:#e6edf3">☐ He abierto una foto recuperada desde la copia</p></td></tr></table><p></p>
-<h2 style="color:#ff8b98">Siguiente paso</h2>
-<p style="color:#e6edf3">Familia y estafas.</p>
+<h2 style="color:#ff8b98">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">El router es la puerta de casa: todo pasa por él. La tele, la impresora o las cámaras son ordenadores que casi nunca se actualizan.</p>
+<h2 style="color:#ff8b98">4.1 Entrar en el router</h2>
+<p style="color:#e6edf3"><b>Cómo:</b> el segundo comando de la caja te da su dirección (línea «gateway»). Escríbela en el navegador. La clave suele venir en la pegatina.</p>
+<p style="color:#e6edf3"><b>Qué cambiar:</b> la clave de administración; el wifi a WPA3 o WPA2 con clave larga; WPS apagado; UPnP apagado si no lo necesitas; firmware al día. Haz foto de cómo estaba antes.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> pulsa la tecla Opción y haz clic en el icono del wifi: en «Seguridad» debe poner WPA2 o WPA3. Vuelve al router y confirma WPS apagado.</p>
+<h2 style="color:#ff8b98">4.2 Red de invitados e inventario</h2>
+<p style="color:#e6edf3">Pon en la red de invitados tele, domótica y visitas. Apunta cada aparato conectado: qué es, de quién y si se actualiza. Lo que no reconozcas, identifícalo antes de bloquearlo.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 Mirar tu propia red</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>ipconfig getifaddr en0</b></span></p><p style="color:#aab4bf">Tu IP dentro de casa.</p><p><span style="font-family:Courier New;color:#7ee787"><b>route -n get default</b></span></p><p style="color:#aab4bf">La dirección del router, en «gateway».</p><p><span style="font-family:Courier New;color:#7ee787"><b>arp -a</b></span></p><p style="color:#aab4bf">Los aparatos con los que tu Mac ha hablado hace poco. No es la lista completa: la buena está en el router.</p><p><span style="font-family:Courier New;color:#7ee787"><b>networksetup -listpreferredwirelessnetworks en0</b></span></p><p style="color:#aab4bf">Redes wifi que recuerda tu Mac. Olvida desde Ajustes las abiertas o de sitios de paso.</p></td></tr></table><p></p>
+<h2 style="color:#ff8b98">4.3 Copias: la regla 3-2-1</h2>
+<p style="color:#e6edf3">Tres copias, en dos soportes, una fuera de casa. <b>Ojo:</b> iCloud Fotos o Drive <b>sincronizan</b>; si borras en un sitio, se borra en el otro. Decide qué es irrecuperable y dónde está su segunda y tercera copia.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> abre una foto y un documento recuperados desde la copia, no desde el original.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Clave del router cambiada y guardada</p><p style="color:#e6edf3">☐ WPA2 o WPA3 y WPS apagado</p><p style="color:#e6edf3">☐ Aparatos identificados</p><p style="color:#e6edf3">☐ He recuperado algo desde una copia que no está en el Mac</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap2" style="color:#7cc4ff">Manual 1, cap. 2: redes: IP, puertos y cifrado</a> · <a href="https://350jzz-code.github.io/hack-etico-manual/manual-2.html#p1" style="color:#7cc4ff">Manual 2, cap. 1: router, NAT y cortafuegos</a> (apartados 4, 6 y 7) · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap6" style="color:#7cc4ff">Manual 1, cap. 6: ransomware</a> (apartado 6).</p></td></tr></table><p></p>
 </section>
 <section id="p5" class="tab-panel"><h1 style="color:#6fd89b">Módulo 5 — Familia y estafas</h1>
-<h2 style="color:#6fd89b">Concepto</h2>
-<p style="color:#e6edf3">La estafa busca prisa, miedo o premio. Con voces y mensajes falsificados, reconocer la voz ya no basta.</p>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Bizum inverso</b></p><p style="color:#e6edf3">Te piden «aceptar» un Bizum pendiente para cobrar un premio o una venta. En realidad es una solicitud y, al aceptarla, <b>pagas tú</b>. Para recibir dinero no hay que autorizar nada: recházalo.</p></td></tr></table><p></p>
-<h2 style="color:#6fd89b">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Acordad en casa una <b>palabra clave</b> y una norma: ante una petición urgente de dinero, se cuelga y se llama al número de siempre.</li>
-<li style="color:#e6edf3">Ensayad un caso: «mamá, he cambiado de número».</li>
-<li style="color:#e6edf3">Si hay menores, mirad juntos las guías de mediación parental de INCIBE y acordad normas antes que controles.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ La palabra clave está acordada y no escrita en el móvil</p><p style="color:#e6edf3">☐ Todos saben que el 017 existe</p></td></tr></table><p></p>
-<h2 style="color:#6fd89b">Siguiente paso</h2>
-<p style="color:#e6edf3">Ciudadano y trabajo.</p>
+<h2 style="color:#6fd89b">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">La estafa no rompe aparatos: te convence. Busca <b>prisa, miedo o premio</b>. Con voces y mensajes falsificados, reconocer la voz ya no basta.</p>
+<h2 style="color:#6fd89b">5.1 La prueba de los tres segundos</h2>
+<p style="color:#e6edf3">Antes de pulsar o pagar: ¿me mete prisa? ¿Me pide dinero, clave o código? ¿Puedo confirmarlo por otro camino que yo elija? Si hay dos «sí» a las primeras, para.</p>
+<p style="color:#e6edf3"><b>Cómo comprobar un mensaje:</b> no uses el enlace ni el teléfono que trae. Escribe tú la web o llama al número de tu tarjeta. En un correo, mira la dirección real del remitente; en el Mac, pasa el ratón sobre el enlace sin pulsar para ver adónde va.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Bizum inverso</b></p><p style="color:#e6edf3">Te piden «aceptar» un Bizum para cobrar una venta o un premio. En realidad es una solicitud y, al aceptarla, <b>pagas tú</b>. Para recibir dinero no hay que autorizar nada: recházalo.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Hijo con número nuevo</b></p><p style="color:#e6edf3">«Mamá, se me ha roto el móvil, necesito que pagues esto hoy». Cuelga o no contestes y llama al número de siempre.</p></td></tr></table><p></p>
+<h2 style="color:#6fd89b">5.2 Acuerdos de casa</h2>
+<p style="color:#e6edf3">Una <b>palabra clave</b> que no esté escrita en ningún chat, y una norma: ante una petición urgente de dinero se cuelga y se llama. <b>Comprobación:</b> ensayadlo una vez sin avisar.</p>
+<h2 style="color:#6fd89b">5.3 Menores</h2>
+<p style="color:#e6edf3">Primero hablar y acordar normas; después, controles. En Apple: Ajustes &gt; Tiempo de uso. INCIBE tiene guías de mediación parental. <b>Comprobación:</b> el menor sabe a quién acudir sin miedo a que le quiten el móvil.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Palabra clave acordada y ensayada</p><p style="color:#e6edf3">☐ Todos saben comprobar por otro camino</p><p style="color:#e6edf3">☐ Todos saben que existe el 017</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap6" style="color:#7cc4ff">Manual 1, cap. 6: ingeniería social</a> (apartado 3) · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap7" style="color:#7cc4ff">Manual 1, cap. 7: cuando el engaño lo fabrica una IA</a>.</p></td></tr></table><p></p>
 </section>
 <section id="p6" class="tab-panel"><h1 style="color:#f5b041">Módulo 6 — Ciudadano y trabajo</h1>
-<h2 style="color:#f5b041">Concepto</h2>
-<p style="color:#e6edf3">Las gestiones oficiales se empiezan escribiendo tú la dirección, no desde un enlace recibido. En el trabajo mandan las normas de la organización.</p>
-<h2 style="color:#f5b041">Práctica</h2>
-<ol>
-<li style="color:#e6edf3">Comprueba la vigencia de tu certificado digital o tu acceso Cl@ve y guarda la copia protegida.</li>
-<li style="color:#e6edf3">Guarda como favoritos las webs oficiales que usas (Agencia Tributaria, Seguridad Social, DGT, Junta).</li>
-<li style="color:#e6edf3">Separa lo personal de lo laboral: correo, archivos y navegador. No subas datos de alumnado o profesorado a servicios no autorizados.</li>
-<li style="color:#e6edf3">Ten a mano el cauce oficial para avisar de un incidente en el trabajo.</li>
-</ol>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Certificado o Cl@ve en vigor</p><p style="color:#e6edf3">☐ Lo personal y lo laboral están separados</p></td></tr></table><p></p>
-<h2 style="color:#f5b041">Siguiente paso</h2>
-<p style="color:#e6edf3">Imprime la hoja de emergencia y pasa al manual 2.</p>
+<h2 style="color:#f5b041">Qué proteges y por qué</h2>
+<p style="color:#e6edf3">Con tu certificado o tu Cl@ve se hacen trámites en tu nombre. Y en el trabajo manejas datos de otras personas, que no son tuyos para arriesgarlos.</p>
+<h2 style="color:#f5b041">6.1 Identidad digital</h2>
+<p style="color:#e6edf3"><b>Cómo:</b> localiza tu certificado (app Acceso a Llaveros en el Mac, ahí ves la caducidad). Guarda una copia protegida fuera del Mac y borra las copias sueltas de Descargas.</p>
+<p style="color:#e6edf3"><b>Comprobación:</b> en sede.fnmt.gob.es, «Verificar estado», confirma que es válido y no está revocado. Si lo pierdes o sospechas uso ajeno, revócalo.</p>
+<h2 style="color:#f5b041">6.2 Webs oficiales</h2>
+<p style="color:#e6edf3">Guarda en favoritos las que usas (Agencia Tributaria, Seguridad Social, DGT, administración autonómica) y entra siempre por ahí. <b>Comprobación:</b> el dominio termina como debe y lo has escrito tú. El candado solo indica que la conexión va cifrada, no que la web sea honrada.</p>
+<h2 style="color:#f5b041">6.3 Separar trabajo y casa</h2>
+<p style="color:#e6edf3">Correo, archivos y perfil de navegador distintos. No subas datos de alumnado o profesorado a servicios no autorizados. Ten a mano el cauce oficial para avisar de un incidente.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>☑️ Comprobación</b></p><p style="color:#e6edf3">☐ Certificado o Cl@ve en vigor y verificado</p><p style="color:#e6edf3">☐ Favoritos oficiales creados</p><p style="color:#e6edf3">☐ Lo personal y lo laboral separados</p><p style="color:#e6edf3">☐ Sé a quién avisar en el trabajo</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para entender el porqué</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/#cap1" style="color:#7cc4ff">Manual 1, cap. 1: ética y marco legal</a> · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap2" style="color:#7cc4ff">Manual 1, cap. 2: el candado del navegador</a> (apartado 6) · <a href="https://350jzz-code.github.io/hack-etico-manual/#cap5" style="color:#7cc4ff">Manual 1, cap. 5: tu auditoría de huella</a> (apartado 6).</p></td></tr></table><p></p>
 </section>
 <section id="p7" class="tab-panel"><h1 style="color:#6fb8e6">Hoja de emergencia</h1>
 <table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Primero</b></p><p style="color:#e6edf3">Para, no pagues, no borres mensajes, haz capturas. Si hay un aparato afectado, desconéctalo de la red.</p></td></tr></table><p></p>
 <table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 INCIBE: 017</b></p><p style="color:#e6edf3">Gratuito y confidencial, de 8:00 a 23:00 todos los días. WhatsApp 900 116 117 · Telegram @INCIBE017 · formulario en incibe.es.</p></td></tr></table><p></p>
-<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Dinero o banco</b></p><p style="color:#e6edf3">Llama a tu banco al número de tu tarjeta o de su web, pide bloquear y reclamar. Denuncia en Policía o Guardia Civil.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Dinero o banco</b></p><p style="color:#e6edf3">Llama al número de tu tarjeta o de la web del banco, pide bloquear y reclamar. Denuncia en Policía o Guardia Civil.</p></td></tr></table><p></p>
 <table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Imágenes íntimas o violentas difundidas sin permiso</b></p><p style="color:#e6edf3">Canal Prioritario de la AEPD: aepd.es/canalprioritario. Es independiente de la denuncia.</p></td></tr></table><p></p>
 <table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Cuenta robada</b></p><p style="color:#e6edf3">Desde un equipo limpio: recupera el correo primero, cambia claves, cierra sesiones, revisa reenvíos y avisa a tus contactos.</p></td></tr></table><p></p>
 <table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Peligro inmediato</b></p><p style="color:#e6edf3">112.</p></td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Para saber más</b></p><p style="color:#e6edf3"><a href="https://350jzz-code.github.io/hack-etico-manual/manual-2.html#p4" style="color:#7cc4ff">Manual 2, cap. 4: si te pasa de verdad</a> (apartado 5).</p></td></tr></table><p></p>
 </section>
 </main>
 

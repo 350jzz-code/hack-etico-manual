@@ -226,3 +226,8 @@ code { background: #21262d; color: #7ee787; padding: 1px 5px; border-radius: 4px
 .courses { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
 .courses a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
 .courses a[aria-current="page"] { background: #fff; color: #0d1117; }
+
+.tab-panel a { overflow-wrap: anywhere; }
+
+.tab-panel td, .tab-panel td span { overflow-wrap: anywhere; word-break: break-word; }
+.tab-panel table { table-layout: fixed; }
