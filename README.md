@@ -14,3 +14,8 @@ Curso de iniciación al hacking ético y la ciberseguridad, pensado para empezar
 6. Proteger móvil, cuentas y datos
 7. IA y ciberseguridad
 8. Actualidad y contexto
+
+## Cursos
+- [Manual 1 · Básico](https://350jzz-code.github.io/hack-etico-manual/)
+- [Tu vida digital](https://350jzz-code.github.io/hack-etico-manual/vida-digital.html)
+- [Manual 2 · Avanzado](https://350jzz-code.github.io/hack-etico-manual/manual-2.html)

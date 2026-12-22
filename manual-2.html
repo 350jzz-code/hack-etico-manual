@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual hack_ETICO 2 — hack_ETICO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-hero">
+  <h1>Manual hack_ETICO 2</h1>
+  <p>Curso avanzado · versión 2 · diciembre de 2026</p>
+  <p class="courses"><a href="index.html">Manual 1 · Básico</a><a href="vida-digital.html">Tu vida digital</a><a href="manual-2.html" aria-current="page">Manual 2 · Avanzado</a></p>
+</header>
+
+<nav class="tabs">
+<button data-tab="inicio" data-color="#1b3a5c" class="active">Inicio</button>
+<button data-tab="p1" data-color="#2c3e82">Cap. 1 · Redes de verdad…</button>
+<button data-tab="p2" data-color="#1f7a8c">Cap. 2 · Active Directory y…</button>
+<button data-tab="p3" data-color="#6a4c93">Cap. 3 · Explotación y…</button>
+<button data-tab="p4" data-color="#b23a48">Cap. 4 · Análisis de…</button>
+<button data-tab="p5" data-color="#2e8b57">Cap. 5 · Seguridad en la nube</button>
+<button data-tab="p6" data-color="#d68910">Cap. 6 · Red team, blue…</button>
+<button data-tab="p7" data-color="#1a5276">Cap. 7 · IA ofensiva y…</button>
+<button data-tab="p8" data-color="#7d3c98">Cap. 8 · De la práctica a…</button>
+</nav>
+
+<main>
+<section id="inicio" class="tab-panel active">
+
+<p style="color:#e6edf3"><i>Los 8 capítulos · continuación del manual básico · datos comprobados en diciembre de 2026</i></p>
+<h2 style="color:#9db8ff">Índice</h2><ul><li style="color:#8ea2ff">Capítulo 1 — Redes de verdad: routing, VLANs y cortafuegos</li><li style="color:#5ecfe0">Capítulo 2 — Active Directory y el mundo Windows</li><li style="color:#b79cf0">Capítulo 3 — Explotación y post-explotación</li><li style="color:#ff8b98">Capítulo 4 — Análisis de malware y forense digital</li><li style="color:#6fd89b">Capítulo 5 — Seguridad en la nube</li><li style="color:#f5b041">Capítulo 6 — Red team, blue team y ejercicios conjuntos</li><li style="color:#6fb8e6">Capítulo 7 — IA ofensiva y defensiva</li><li style="color:#d08cf0">Capítulo 8 — De la práctica a la profesión</li></ul>
+</section>
+<section id="p1" class="tab-panel"><h1 style="color:#8ea2ff">Capítulo 1 — Redes de verdad: routing, VLANs y cortafuegos</h1>
+<h2 style="color:#8ea2ff">1. De la casa a la ciudad</h2>
+<p style="color:#e6edf3">En el manual 1 aprendiste que cada equipo tiene una dirección (IP) y puertas (puertos). Eso era mirar una casa. Ahora toca mirar la ciudad entera: cómo llega una carta de tu calle a otra, por qué barrios pasa y quién decide que no pase. Si entiendes esto, entiendes por qué un atacante que entra por una impresora puede acabar en el servidor de notas, y sobre todo cómo impedirlo.</p>
+<h2 style="color:#8ea2ff">2. Tu barrio: subredes y máscaras</h2>
+<p style="color:#e6edf3">Una <b>subred</b> es un grupo de equipos que se hablan directamente, sin intermediarios. La escribirás así: <span style="font-family:Courier New;color:#7ee787">192.168.1.0/24</span>. El <span style="font-family:Courier New;color:#7ee787">/24</span> dice cuántos bits del principio son "el nombre de la calle"; los que quedan son "el número de la casa". Con <span style="font-family:Courier New;color:#7ee787">/24</span> hay 256 direcciones (254 utilizables). Con <span style="font-family:Courier New;color:#7ee787">/16</span>, más de 65.000.</p>
+<p style="color:#e6edf3">Regla práctica: si dos equipos comparten calle, se hablan directos. Si no, mandan la carta a la <b>puerta de enlace</b> (gateway), que en casa es tu router.</p>
+<p style="color:#e6edf3">Un detalle que sorprende: dentro de la calle no se usan las IP para entregar, sino la <b>dirección MAC</b> de la tarjeta de red. El protocolo <b>ARP</b> pregunta a gritos "¿quién tiene esta IP?" y se fía de quien conteste. Fiarse sin comprobar es la base del <b>ARP spoofing</b>: un equipo miente, dice "soy el router" y el tráfico de los demás pasa por él.</p>
+<h2 style="color:#8ea2ff">3. Routing: el cartero que consulta el mapa</h2>
+<p style="color:#e6edf3">Cada router tiene una <b>tabla de rutas</b>: "para ir a esta red, sal por aquí". Si no sabe, usa la <b>ruta por defecto</b>. Tu paquete salta de router en router, y cada uno solo decide el siguiente paso.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 Míralo en tu propio Mac (solo lee, no cambia nada)</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>netstat -rn</b></span></p><p style="color:#aab4bf">muestra la tabla de rutas; busca la línea "default"</p><p><span style="font-family:Courier New;color:#7ee787"><b>ifconfig en0</b></span></p><p style="color:#aab4bf">tu IP, máscara y MAC en la interfaz principal</p><p><span style="font-family:Courier New;color:#7ee787"><b>arp -a</b></span></p><p style="color:#aab4bf">los vecinos de tu red que tu Mac ya conoce</p><p><span style="font-family:Courier New;color:#7ee787"><b>traceroute apple.com</b></span></p><p style="color:#aab4bf">los saltos hasta ese servidor (un * es un router que no contesta)</p></td></tr></table><p></p>
+<h2 style="color:#8ea2ff">4. NAT en detalle</h2>
+<p style="color:#e6edf3">Hay muchas menos direcciones IPv4 que aparatos. El <b>NAT</b> hace de recepcionista: toda la casa sale con una sola IP pública, y el router apunta en una libreta quién pidió qué para devolver cada respuesta a su sitio. Como nadie de fuera aparece en la libreta, no puede iniciar una conversación contigo... salvo que abras un puerto (<b>port forwarding</b>) o que <b>UPnP</b> lo abra solo.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ NAT no es un cortafuegos</b></p><p style="color:#e6edf3">Protege de rebote, pero no filtra nada de lo que sale de tu casa. Y con <b>IPv6</b> cada aparato puede tener dirección propia alcanzable: ahí la protección depende del cortafuegos del router.</p></td></tr></table><p></p>
+<h2 style="color:#8ea2ff">5. VLANs: tabiques invisibles</h2>
+<p style="color:#e6edf3">Una <b>VLAN</b> parte un mismo switch en varias redes aisladas. Es como poner tabiques en una nave diáfana: mismos cables, habitaciones distintas. En un centro educativo lo sensato sería, al menos: dirección y secretaría, profesorado, alumnado, invitados y cacharros (impresoras, cámaras, pizarras digitales).</p>
+<p style="color:#e6edf3">Entre VLANs solo se pasa a través de un router o cortafuegos, y ahí es donde se ponen las normas. Los puertos <b>trunk</b> llevan varias VLANs a la vez etiquetadas (norma 802.1Q); un trunk mal configurado permite saltarse el tabique (<b>VLAN hopping</b>).</p>
+<h2 style="color:#8ea2ff">6. El cortafuegos de verdad</h2>
+<p style="color:#e6edf3">No es "una cosa que bloquea". Es un portero con una lista, que se lee <b>de arriba abajo</b>, y la primera regla que encaja manda. La última, implícita o explícita, debe ser <b>denegar todo</b>.</p>
+<ul>
+<li style="color:#e6edf3"><b>Con estado</b> (stateful): recuerda las conversaciones abiertas desde dentro y deja volver las respuestas.</li>
+<li style="color:#e6edf3"><b>Zonas:</b> se agrupa por confianza (interna, invitados, <b>DMZ</b> para lo que se publica a internet) y se decide quién habla con quién.</li>
+<li style="color:#e6edf3"><b>Filtrado de salida:</b> lo más olvidado. Un malware necesita "llamar a casa"; si no puede salir, sirve de poco.</li>
+</ul>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 La idea en un caso</b></p><p style="color:#e6edf3">En el manual 1 viste la empresa en la que se entró por las pantallas de unas carretillas elevadoras. Con las carretillas en su propia VLAN, sin permiso para hablar con los servidores, el atacante se habría quedado encerrado en el almacén.</p></td></tr></table><p></p>
+<h2 style="color:#8ea2ff">7. Práctica y defensa</h2>
+<p style="color:#e6edf3">Dibuja el mapa de <b>tu</b> red de casa: router, IP, cada aparato y para qué sirve. Luego entra en tu router y revisa: UPnP desactivado si no lo necesitas, ningún puerto abierto que no reconozcas, firmware actualizado, WPA3 (o WPA2 con clave larga) y una red de invitados para los aparatos "tontos". Esa red de invitados es tu primera VLAN.</p>
+<p style="color:#e6edf3">Para practicar VLANs y reglas sin tocar equipos reales: <b>Cisco Packet Tracer</b> (simulador gratuito con registro) o las salas de redes de TryHackMe.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 1: el mapa de tu casa (45 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> saber qué hay conectado. Solo en tu red.</p>
+<ol>
+<li style="color:#e6edf3">En el Mac, <span style="font-family:Courier New;color:#7ee787">arp -a</span> lista los vecinos que ya conoce tu equipo.</li>
+<li style="color:#e6edf3">Entra en la página de tu router (la dirección que muestra <span style="font-family:Courier New;color:#7ee787">route -n get default</span>) y abre la lista de dispositivos.</li>
+<li style="color:#e6edf3">Haz una tabla: aparato, para qué sirve, si se actualiza y en qué red debe estar.</li>
+<li style="color:#e6edf3">Lo que no reconozcas, investígalo antes de bloquearlo.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> cada aparato de la lista tiene nombre y dueño.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> aparatos de la tele y domótica, a la red de invitados.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Una subred es una calle; para salir de ella se usa el gateway.</li><li style="color:#e6edf3">ARP se fía de cualquiera: de ahí el spoofing.</li><li style="color:#e6edf3">NAT comparte una IP, pero no sustituye a un cortafuegos.</li><li style="color:#e6edf3">VLAN + reglas de "denegar por defecto" = un intruso encerrado en una habitación.</li><li style="color:#e6edf3">Filtrar lo que sale es tan importante como filtrar lo que entra.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p2" class="tab-panel"><h1 style="color:#5ecfe0">Capítulo 2 — Active Directory y el mundo Windows</h1>
+<h2 style="color:#5ecfe0">1. La conserjería de todo el edificio</h2>
+<p style="color:#e6edf3">Imagina 500 ordenadores. ¿Crear los usuarios uno a uno en cada uno? Imposible. <b>Active Directory</b> (AD) es la conserjería central: guarda quién es cada cual, qué llaves tiene y qué normas se le aplican. Quien controla la conserjería controla el edificio, por eso es el objetivo favorito en los ataques a organizaciones.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Las piezas</b></p><p style="color:#e6edf3"><b>Dominio</b>: el conjunto gestionado (por ejemplo, centro.local). <b>Controlador de dominio (DC)</b>: el servidor que manda; el objetivo más valioso. <b>Usuario, grupo, equipo</b>: los objetos. <b>Unidad organizativa (OU)</b>: carpetas para ordenarlos. <b>GPO</b>: políticas que se aplican solas (fondo de pantalla, bloqueo, permisos). <b>Administradores del dominio</b>: el manojo de llaves maestras.</p></td></tr></table><p></p>
+<p style="color:#e6edf3">Un matiz útil: muchos centros usan hoy <b>Microsoft Entra ID</b> (el antiguo Azure AD) en la nube, o una mezcla de los dos. Las ideas son parecidas; los protocolos, no.</p>
+<h2 style="color:#5ecfe0">2. Kerberos: la pulsera del parque de atracciones</h2>
+<p style="color:#e6edf3">En un parque enseñas la entrada una vez, te dan una pulsera y con ella subes a las atracciones. <b>Kerberos</b> hace eso:</p>
+<ol>
+<li style="color:#e6edf3">Demuestras que sabes tu contraseña y el DC te da una pulsera general (<b>TGT</b>).</li>
+<li style="color:#e6edf3">Para usar un servicio (una carpeta, una base de datos), presentas la pulsera y recibes un tique para ese servicio (<b>TGS</b>).</li>
+<li style="color:#e6edf3">Enseñas el tique al servicio, que te deja pasar sin ver tu contraseña.</li>
+</ol>
+<p style="color:#e6edf3">El sistema antiguo, <b>NTLM</b>, sigue vivo por compatibilidad. Microsoft ya eliminó NTLMv1 en Windows 11 24H2 y Windows Server 2025, y ha anunciado que la próxima versión de servidor traerá NTLM desactivado por defecto. Durante 2026 también ha ido arrinconando el cifrado <b>RC4</b> en Kerberos.</p>
+<h2 style="color:#5ecfe0">3. Cómo se ataca (para saber qué vigilar)</h2>
+<ul>
+<li style="color:#e6edf3"><b>Password spraying:</b> probar una contraseña muy común contra muchas cuentas, para no bloquear ninguna.</li>
+<li style="color:#e6edf3"><b>Kerberoasting:</b> cualquier usuario puede pedir un tique de un servicio; una parte va cifrada con la contraseña de la cuenta de ese servicio. Si es débil, se adivina en casa del atacante, sin hacer ruido.</li>
+<li style="color:#e6edf3"><b>Pass-the-hash / pass-the-ticket:</b> no hace falta saber la contraseña; se reutiliza su huella o la pulsera robada de la memoria de un equipo.</li>
+<li style="color:#e6edf3"><b>Movimiento lateral:</b> saltar de equipo en equipo hasta encontrar uno donde un administrador dejó su sesión.</li>
+<li style="color:#e6edf3"><b>Mala configuración de certificados (AD CS):</b> plantillas demasiado generosas que permiten pedir un certificado en nombre de otro.</li>
+</ul>
+<p style="color:#e6edf3"><b>BloodHound</b> (versión Community Edition, incluida en Kali) dibuja el dominio como un mapa del metro: "desde este alumno, ¿hay camino hasta el administrador?". Atacantes y defensores usan el mismo mapa.</p>
+<h2 style="color:#5ecfe0">4. Endurecer un dominio</h2>
+<ul>
+<li style="color:#e6edf3"><b>Niveles de administración:</b> la cuenta maestra solo se usa en los DC, nunca para leer el correo ni en el portátil del aula.</li>
+<li style="color:#e6edf3"><b>Windows LAPS:</b> cada equipo con una contraseña de administrador local distinta y rotada sola. Corta el movimiento lateral.</li>
+<li style="color:#e6edf3"><b>Cuentas de servicio gestionadas (gMSA):</b> contraseñas larguísimas que nadie conoce. Adiós al Kerberoasting fácil.</li>
+<li style="color:#e6edf3"><b>MFA</b> en todo acceso privilegiado y remoto, y grupo <b>Protected Users</b> para administradores.</li>
+<li style="color:#e6edf3"><b>Auditar:</b> quién está en los grupos de administradores, y alertas cuando cambian.</li>
+</ul>
+<h2 style="color:#5ecfe0">5. Laboratorio: aviso honesto sobre tu Mac</h2>
+<p style="color:#e6edf3">El laboratorio de referencia, <b>GOAD</b> (Game of Active Directory), pide al menos 20 GB de RAM en su versión ligera y máquinas Windows para procesadores Intel/AMD. En un MacBook M2 con 8 GB no cabe. Usa las salas de Active Directory de <b>TryHackMe</b> o los módulos de <b>Hack The Box Academy</b>: el dominio corre en sus servidores y tú entras desde el navegador o desde tu Kali.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 2: primer paseo por un dominio (60 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> reconocer usuarios, grupos y controlador de dominio sin montar nada.</p>
+<ol>
+<li style="color:#e6edf3">Crea una cuenta en tryhackme.com y busca una sala introductoria de Active Directory (revisa si es gratuita antes de empezar).</li>
+<li style="color:#e6edf3">Usa la máquina que ofrece la plataforma en el navegador.</li>
+<li style="color:#e6edf3">Localiza el controlador de dominio, un grupo de administradores y una política (GPO).</li>
+<li style="color:#e6edf3">Dibuja en papel quién puede mandar sobre qué.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> explicas con tu dibujo por qué el controlador de dominio es la joya.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> cuentas de administración separadas de las de uso diario.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">AD es la conserjería central; el DC es la joya.</li><li style="color:#e6edf3">Kerberos usa tiques; NTLM es lo viejo que se está retirando.</li><li style="color:#e6edf3">Los ataques abusan de contraseñas débiles, sesiones olvidadas y permisos de más.</li><li style="color:#e6edf3">LAPS, gMSA, MFA y administración por niveles cortan la mayoría de caminos.</li><li style="color:#e6edf3">Se practica en laboratorios en línea, nunca en el dominio del centro.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p3" class="tab-panel"><h1 style="color:#b79cf0">Capítulo 3 — Explotación y post-explotación</h1>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Antes de empezar</b></p><p style="color:#e6edf3">Este es el capítulo donde la línea legal se cruza con más facilidad. Todo se hace contra máquinas de laboratorio hechas para ello. Contra cualquier otra cosa, solo con autorización escrita y alcance definido.</p></td></tr></table><p></p>
+<h2 style="color:#b79cf0">1. Metasploit: la caja de herramientas con instrucciones</h2>
+<p style="color:#e6edf3"><b>Metasploit Framework</b> ordena miles de módulos: <b>exploits</b> (abren la puerta), <b>payloads</b> (lo que se hace al entrar), <b>auxiliary</b> (escanear y comprobar) y <b>post</b> (trabajo una vez dentro). La versión 6.5 salió en julio de 2026 e incorpora un servidor <b>MCP</b> para que asistentes de IA consulten el framework, con herramientas de solo lectura activadas por defecto.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 El flujo en un laboratorio</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>msfconsole</b></span></p><p style="color:#aab4bf">arranca la consola</p><p><span style="font-family:Courier New;color:#7ee787"><b>search ms17-010</b></span></p><p style="color:#aab4bf">busca módulos sobre ese fallo</p><p><span style="font-family:Courier New;color:#7ee787"><b>use &lt;número&gt;</b></span></p><p style="color:#aab4bf">elige uno de la lista</p><p><span style="font-family:Courier New;color:#7ee787"><b>info</b></span></p><p style="color:#aab4bf">léelo antes de usarlo: qué hace, riesgos y referencias</p><p><span style="font-family:Courier New;color:#7ee787"><b>show options</b></span></p><p style="color:#aab4bf">datos que necesita</p><p><span style="font-family:Courier New;color:#7ee787"><b>set RHOSTS &lt;IP del laboratorio&gt;</b></span></p><p style="color:#aab4bf">el objetivo (nunca uno real)</p><p><span style="font-family:Courier New;color:#7ee787"><b>check</b></span></p><p style="color:#aab4bf">comprueba si es vulnerable sin explotar, cuando el módulo lo permite</p><p><span style="font-family:Courier New;color:#7ee787"><b>run</b></span></p><p style="color:#aab4bf">lo ejecuta</p></td></tr></table><p></p>
+<p style="color:#e6edf3">Si el exploit funciona, puedes obtener una <b>shell</b> (línea de comandos en el otro equipo) o una sesión <b>Meterpreter</b> (una shell con superpoderes). Si es el equipo quien llama de vuelta hacia ti, se llama <b>reverse shell</b>: funciona a menudo porque los cortafuegos vigilan poco la salida (capítulo 1).</p>
+<h2 style="color:#b79cf0">2. Ya estoy dentro. ¿Y ahora?</h2>
+<p style="color:#e6edf3">Un profesional no "cotillea": demuestra impacto dentro del alcance. El orden habitual:</p>
+<ol>
+<li style="color:#e6edf3"><b>Situarse:</b> quién soy, qué equipo es, qué redes ve.</li>
+<li style="color:#e6edf3"><b>Escalar privilegios:</b> de usuario normal a administrador, aprovechando programas sin parchear, permisos mal puestos o contraseñas en archivos.</li>
+<li style="color:#e6edf3"><b>Anotar pruebas:</b> capturas, hora y comando. Sin apuntes no hay informe.</li>
+<li style="color:#e6edf3"><b>Limpiar:</b> retirar todo lo que dejaste.</li>
+</ol>
+<h2 style="color:#b79cf0">3. Pivoting: usar la primera casa como puente</h2>
+<p style="color:#e6edf3">El equipo que has tomado quizá ve una red interna que tú no ves. <b>Pivotar</b> es pasar tu tráfico a través de él, como pedir a alguien que está dentro que te lea en voz alta lo que hay en la habitación. Herramientas habituales en laboratorio: el propio Metasploit, <b>Ligolo-ng</b>, <b>Chisel</b> o un túnel SSH. La defensa la conoces: segmentar, para que desde esa casa no haya puente a ningún sitio.</p>
+<h2 style="color:#b79cf0">4. Persistencia: dejarse una llave bajo el felpudo</h2>
+<p style="color:#e6edf3">Un atacante no quiere volver a forzar la puerta cada día. Se deja una forma de regresar. No necesitas recetas para defenderte; necesitas saber <b>dónde mirar</b>:</p>
+<ul>
+<li style="color:#e6edf3">Usuarios nuevos o añadidos a grupos de administradores.</li>
+<li style="color:#e6edf3">Tareas programadas, servicios y programas de arranque desconocidos (en Linux, cron y systemd; en Mac, LaunchAgents y LaunchDaemons).</li>
+<li style="color:#e6edf3">Claves SSH que no son tuyas en authorized_keys.</li>
+<li style="color:#e6edf3">Reglas de reenvío en el correo y aplicaciones con permiso sobre tu cuenta.</li>
+</ul>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 Revisión rápida de tu propio Mac (solo lee)</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>ls ~/Library/LaunchAgents /Library/LaunchAgents /Library/LaunchDaemons</b></span></p><p style="color:#aab4bf">programas que arrancan solos</p><p><span style="font-family:Courier New;color:#7ee787"><b>crontab -l</b></span></p><p style="color:#aab4bf">tareas programadas de tu usuario</p><p><span style="font-family:Courier New;color:#7ee787"><b>cat ~/.ssh/authorized_keys</b></span></p><p style="color:#aab4bf">quién puede entrar con clave (si no existe, mejor)</p></td></tr></table><p></p>
+<h2 style="color:#b79cf0">5. Antivirus y EDR: por qué no basta, y por qué sirve</h2>
+<p style="color:#e6edf3">Un antivirus clásico reconoce caras de una lista. Un <b>EDR</b> vigila comportamientos: "¿por qué un documento de Word está abriendo una terminal?". Los atacantes intentan esquivarlo cambiando la apariencia de sus programas, trabajando solo en memoria o usando herramientas legítimas del propio sistema (<b>living off the land</b>). Este curso no enseña a fabricar evasiones; enseña la conclusión útil: ninguna capa es infalible, así que se combinan parches, mínimo privilegio, segmentación, EDR y alguien que lea las alertas.</p>
+<h2 style="color:#b79cf0">6. Práctica</h2>
+<p style="color:#e6edf3">En TryHackMe, la sala <b>Blue</b> (practica con EternalBlue, el fallo del capítulo 1 del manual 1) de principio a fin, y escribe cinco líneas: qué fallo, cómo entraste, hasta dónde llegaste, qué prueba tienes y cómo se arregla.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Metasploit: buscar, leer, configurar, comprobar y solo entonces ejecutar.</li><li style="color:#e6edf3">Tras entrar: situarse, escalar, documentar y limpiar.</li><li style="color:#e6edf3">Pivotar convierte un equipo en puente; la segmentación lo derriba.</li><li style="color:#e6edf3">La persistencia se caza revisando arranques, usuarios, claves y reglas.</li><li style="color:#e6edf3">La defensa son capas, no un producto mágico.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p4" class="tab-panel"><h1 style="color:#ff8b98">Capítulo 4 — Análisis de malware y forense digital</h1>
+<h2 style="color:#ff8b98">1. El detective y el forense</h2>
+<p style="color:#e6edf3">El analista de malware pregunta "¿qué hace este bicho?". El forense pregunta "¿qué pasó aquí?". Los dos siguen la misma regla: <b>no contaminar la escena</b>.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Regla de seguridad</b></p><p style="color:#e6edf3">El malware real es peligroso aunque tú tengas buenas intenciones. No lo descargues ni lo abras en tu Mac. Practica con muestras de ejercicio de salas de laboratorio y con el archivo de prueba inofensivo <b>EICAR</b>, que los antivirus detectan a propósito.</p></td></tr></table><p></p>
+<h2 style="color:#ff8b98">2. Análisis estático: mirar sin encender</h2>
+<p style="color:#e6edf3">Como examinar un paquete sospechoso por fuera: su <b>hash</b>, su tipo real (la extensión miente), los textos legibles que contiene y qué funciones pide al sistema.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#161b22;border:2px solid #f5c242;padding:10pt"><p style="color:#f5c242"><b>💻 Primeras preguntas a un archivo</b></p><p><span style="font-family:Courier New;color:#7ee787"><b>shasum -a 256 archivo</b></span></p><p style="color:#aab4bf">su huella: sirve para buscarlo sin compartirlo</p><p><span style="font-family:Courier New;color:#7ee787"><b>file archivo</b></span></p><p style="color:#aab4bf">qué es de verdad, diga lo que diga el nombre</p><p><span style="font-family:Courier New;color:#7ee787"><b>strings -n 8 archivo | less</b></span></p><p style="color:#aab4bf">textos dentro: direcciones web, rutas, mensajes</p></td></tr></table><p></p>
+<p style="color:#e6edf3"><b>VirusTotal</b> compara con decenas de motores. Busca primero por el hash: si <b>subes</b> un archivo, otros pueden llegar a descargarlo. Nunca subas documentos del centro ni con datos personales.</p>
+<h2 style="color:#ff8b98">3. Análisis dinámico: encenderlo en una pecera</h2>
+<p style="color:#e6edf3">Una <b>sandbox</b> es una máquina aislada y desechable donde se ejecuta la muestra y se observa: qué archivos crea, a dónde se conecta, qué deja para volver. Hay servicios en línea (ANY.RUN, Hybrid Analysis) con el mismo aviso de privacidad de antes. Curiosidad: mucho malware comprueba si está en una pecera y se hace el dormido.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Lo que se apunta</b></p><p style="color:#e6edf3"><b>IoC</b> (indicadores de compromiso): hashes, dominios, IP y archivos que delatan la infección. <b>Reglas YARA</b>: descripciones para reconocer familias de archivos. <b>MITRE ATT&amp;CK</b>: el catálogo común de técnicas de ataque, para que todos llamen igual a lo mismo.</p></td></tr></table><p></p>
+<h2 style="color:#ff8b98">4. Forense: reconstruir la película</h2>
+<p style="color:#e6edf3">Lo primero es el <b>orden de volatilidad</b>: recoger antes lo que antes desaparece. La memoria RAM se pierde al apagar; el disco, no. Por eso en un incidente serio <b>no se apaga a lo loco</b>: se aísla de la red y se decide.</p>
+<ol>
+<li style="color:#e6edf3"><b>Contener:</b> desconectar de la red.</li>
+<li style="color:#e6edf3"><b>Preservar:</b> copia bit a bit del disco y volcado de memoria, con su hash para demostrar que no se ha tocado.</li>
+<li style="color:#e6edf3"><b>Custodia:</b> quién, cuándo y qué se hizo con cada prueba.</li>
+<li style="color:#e6edf3"><b>Analizar sobre la copia</b>, nunca sobre el original.</li>
+<li style="color:#e6edf3"><b>Línea de tiempo:</b> ordenar registros, accesos y archivos hasta ver la historia.</li>
+</ol>
+<p style="color:#e6edf3">Herramientas habituales y gratuitas: <b>Autopsy</b> (disco), <b>Volatility 3</b> (memoria), <b>Wireshark</b> (tráfico) y el visor de eventos o los registros del sistema.</p>
+<h2 style="color:#ff8b98">5. Si te pasa de verdad</h2>
+<p style="color:#e6edf3">Aísla, no borres, no pagues por impulso, avisa a quien corresponda y pide ayuda: en España, el teléfono <b>017</b> de INCIBE es gratuito. En un centro educativo, además, el aviso va por el cauce oficial de la Consejería. Si hay datos personales afectados, la organización puede tener que notificar a la autoridad de protección de datos en <b>72 horas</b> desde que lo sabe.</p>
+<h2 style="color:#ff8b98">6. Práctica</h2>
+<p style="color:#e6edf3">Crea una carpeta con tres archivos tuyos, calcula sus hashes, cambia una sola letra en uno y vuelve a calcular. Después haz en TryHackMe una sala introductoria de forense digital y entrega una línea de tiempo de cinco hitos.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 4: huellas digitales (20 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> ver que un cambio mínimo se detecta.</p>
+<ol>
+<li style="color:#e6edf3"><span style="font-family:Courier New;color:#7ee787">mkdir ~/practica-forense</span> crea la carpeta y <span style="font-family:Courier New;color:#7ee787">cd ~/practica-forense</span> entra en ella.</li>
+<li style="color:#e6edf3"><span style="font-family:Courier New;color:#7ee787">echo "acta original" &gt; acta.txt</span> crea un archivo.</li>
+<li style="color:#e6edf3"><span style="font-family:Courier New;color:#7ee787">shasum -a 256 acta.txt</span> calcula su huella; cópiala.</li>
+<li style="color:#e6edf3"><span style="font-family:Courier New;color:#7ee787">echo "." &gt;&gt; acta.txt</span> añade un punto. Calcula la huella otra vez y compara.</li>
+<li style="color:#e6edf3"><span style="font-family:Courier New;color:#7ee787">ls -l acta.txt</span> muestra tamaño y fecha de modificación.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> las dos huellas no se parecen en nada.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> guarda la huella de un documento importante para demostrar que no se ha tocado.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Estático: mirar sin ejecutar. Dinámico: ejecutar en una pecera aislada.</li><li style="color:#e6edf3">Buscar por hash antes que subir archivos.</li><li style="color:#e6edf3">Lo volátil se recoge primero; se trabaja sobre copias con hash.</li><li style="color:#e6edf3">Ante un incidente: aislar, preservar, avisar.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p5" class="tab-panel"><h1 style="color:#6fd89b">Capítulo 5 — Seguridad en la nube</h1>
+<h2 style="color:#6fd89b">1. El ordenador de otro</h2>
+<p style="color:#e6edf3">"La nube" son servidores ajenos que alquilas. Los tres grandes: <b>AWS</b>, <b>Azure</b> y <b>Google Cloud</b>. Funciona como un piso de alquiler: el casero responde del edificio; tú, de cerrar tu puerta.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Responsabilidad compartida</b></p><p style="color:#e6edf3">El proveedor protege centros de datos, hardware y la base del servicio. Tú proteges <b>tus datos, tus cuentas, tus permisos y tu configuración</b>. Cuanto más "hecho" es el servicio, menos te toca, pero los datos y los accesos siempre son tuyos.</p></td></tr></table><p></p>
+<p style="color:#e6edf3">Por eso "la nube es segura" es media verdad: el edificio suele estarlo; la puerta que dejaste abierta, no.</p>
+<h2 style="color:#6fd89b">2. Identidad: el nuevo perímetro</h2>
+<p style="color:#e6edf3">En la nube no hay muralla: quien tiene credenciales válidas está dentro. <b>IAM</b> (gestión de identidades y accesos) decide quién puede hacer qué sobre qué recurso. Los errores clásicos:</p>
+<ul>
+<li style="color:#e6edf3">Permisos con comodín ("todo sobre todo") porque así "funcionaba".</li>
+<li style="color:#e6edf3">Claves de acceso permanentes escritas en el código y subidas a GitHub. Hay robots que las buscan sin descanso.</li>
+<li style="color:#e6edf3">Cuenta raíz usada a diario y sin MFA.</li>
+<li style="color:#e6edf3">Cuentas antiguas y aplicaciones con permisos que nadie recuerda.</li>
+</ul>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ Te toca de cerca</b></p><p style="color:#e6edf3">Si publicas algo en un repositorio, antes de cada subida comprueba que no va ninguna clave, contraseña ni dato personal. Borrar el archivo después no basta: el historial lo conserva, así que la clave se da por robada y se cambia.</p></td></tr></table><p></p>
+<h2 style="color:#6fd89b">3. Almacenes abiertos</h2>
+<p style="color:#e6edf3">Un <b>bucket</b> (almacén de objetos) es un trastero en internet. Mal configurado, cualquiera con la dirección puede listar y descargar. Su equivalente doméstico: el enlace de Drive "cualquiera con el enlace" con un listado de alumnado dentro.</p>
+<h2 style="color:#6fd89b">4. Otros tropiezos frecuentes</h2>
+<ul>
+<li style="color:#e6edf3">Puertos de administración (22, 3389) abiertos a todo internet.</li>
+<li style="color:#e6edf3">El <b>servicio de metadatos</b>: una dirección interna que entrega credenciales temporales a la máquina. Si una web deja que un atacante haga peticiones en su nombre (<b>SSRF</b>), puede pedirlas él.</li>
+<li style="color:#e6edf3">Sin registros activados: cuando pasa algo, no hay forma de saber qué.</li>
+</ul>
+<h2 style="color:#6fd89b">5. Defensa en siete gestos</h2>
+<p style="color:#e6edf3">MFA en todo; mínimo privilegio; credenciales temporales en vez de claves fijas; bloqueo del acceso público por defecto; cifrado; registros de auditoría con alertas; y una <b>alarma de gasto</b>, porque a menudo el primer síntoma de una cuenta robada es la factura.</p>
+<h2 style="color:#6fd89b">6. Práctica</h2>
+<p style="color:#e6edf3">Empieza por <b>flaws.cloud</b> y <b>flaws2.cloud</b>: retos sobre errores reales de AWS. El primer nivel de flaws.cloud se hace con poco más que el navegador, pero desde el segundo necesitas una cuenta propia gratuita de AWS y su herramienta de terminal. <b>CloudGoat</b> despliega infraestructura vulnerable en <i>tu</i> cuenta: déjalo para más adelante, porque puede costar dinero y expone de verdad lo que crea.</p>
+<p style="color:#e6edf3">Y hoy mismo: revisa en tu Drive qué está compartido "con cualquiera que tenga el enlace".</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 5: tu propia nube (30 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> cerrar puertas en los servicios que ya usas.</p>
+<ol>
+<li style="color:#e6edf3">En Drive, busca lo compartido con «cualquiera con el enlace» y restringe lo que no deba estarlo.</li>
+<li style="color:#e6edf3">En la cuenta de Google, revisa las aplicaciones de terceros con acceso y quita las que no uses.</li>
+<li style="color:#e6edf3">Confirma que tienes verificación en dos pasos y guarda los códigos de recuperación fuera del móvil.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> no queda ningún enlace abierto que no sepas justificar.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> repasar esto cada seis meses.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">El proveedor cuida el edificio; tú, tu puerta.</li><li style="color:#e6edf3">La identidad es el perímetro: MFA y mínimo privilegio.</li><li style="color:#e6edf3">Las claves en el código se dan por robadas.</li><li style="color:#e6edf3">Acceso público bloqueado, registros encendidos y alarma de gasto.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p6" class="tab-panel"><h1 style="color:#f5b041">Capítulo 6 — Red team, blue team y ejercicios conjuntos</h1>
+<h2 style="color:#f5b041">1. El simulacro de incendio</h2>
+<p style="color:#e6edf3">Nadie sabe si un plan de evacuación funciona hasta que suena la alarma. En seguridad pasa igual.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 Los colores</b></p><p style="color:#e6edf3"><b>Red team:</b> simula a un atacante real, con un objetivo concreto y sigilo. <b>Blue team:</b> vigila, detecta y responde. <b>Purple team:</b> no es otro equipo, es la forma de trabajar juntos: uno prueba una técnica, el otro dice si la vio, y se ajusta. <b>White team:</b> árbitros que fijan reglas y pueden parar el juego.</p></td></tr></table><p></p>
+<p style="color:#e6edf3">No confundas tres cosas: un <b>análisis de vulnerabilidades</b> lista fallos; un <b>pentest</b> comprueba hasta dónde se llega con ellos; un <b>ejercicio de red team</b> comprueba si la organización se entera y reacciona.</p>
+<h2 style="color:#f5b041">2. Las reglas de enfrentamiento</h2>
+<p style="color:#e6edf3">Antes de tocar una tecla se firma: quién autoriza, qué entra y qué no, fechas y horas, técnicas prohibidas, teléfono de emergencia, qué hacer si aparecen datos personales o un intruso de verdad, y cómo se borra todo al acabar.</p>
+<h2 style="color:#f5b041">3. Lo que hace el blue team</h2>
+<ul>
+<li style="color:#e6edf3"><b>Recoge registros</b> de equipos, red y cuentas en un sitio central (<b>SIEM</b>).</li>
+<li style="color:#e6edf3"><b>Crea alertas:</b> muchos fallos de acceso seguidos, un administrador nuevo, una descarga enorme de madrugada.</li>
+<li style="color:#e6edf3"><b>Responde</b> con un plan escrito: preparar, detectar, contener, erradicar, recuperar y aprender.</li>
+</ul>
+<p style="color:#e6edf3"><b>Wazuh</b> es una plataforma libre para practicar esto; pide más recursos de los que tiene un portátil modesto, así que empieza con las salas de SOC de TryHackMe.</p>
+<h2 style="color:#f5b041">4. Un ejercicio purple en una tarde</h2>
+<ol>
+<li style="color:#e6edf3">Elegid una técnica de MITRE ATT&amp;CK (por ejemplo, password spraying).</li>
+<li style="color:#e6edf3">El rojo la ejecuta en el laboratorio y apunta la hora exacta.</li>
+<li style="color:#e6edf3">El azul busca la huella. ¿Hubo alerta? ¿Solo quedó en un registro? ¿Nada?</li>
+<li style="color:#e6edf3">Se escribe o mejora la detección y se repite.</li>
+</ol>
+<h2 style="color:#f5b041">5. Medir para saber si se mejora</h2>
+<ul>
+<li style="color:#e6edf3"><b>MTTD:</b> tiempo medio en detectar.</li>
+<li style="color:#e6edf3"><b>MTTR:</b> tiempo medio en responder o recuperar.</li>
+<li style="color:#e6edf3">Porcentaje de técnicas probadas que generan alerta.</li>
+<li style="color:#e6edf3">Porcentaje de fallos graves corregidos en plazo.</li>
+<li style="color:#e6edf3">Copias de seguridad <b>restauradas con éxito</b>, no solo "hechas".</li>
+</ul>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Versión centro educativo</b></p><p style="color:#e6edf3">Un simulacro de phishing puede ser útil, pero solo con autorización de quien puede darla, sin señalar a nadie y con formación después. El objetivo es que la gente avise sin miedo, no cazarla.</p></td></tr></table><p></p>
+<h2 style="color:#f5b041">6. Práctica sin ordenador</h2>
+<p style="color:#e6edf3">Ejercicio de mesa de 20 minutos: "Es lunes, secretaría no puede abrir ningún archivo y aparece una nota de rescate". Escribe quién llama a quién, qué se desconecta, de dónde se recupera y qué se comunica. Los huecos que aparezcan son tu plan de mejora.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 6: simulacro en la mesa (20 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> descubrir huecos antes de un incidente.</p>
+<ol>
+<li style="color:#e6edf3">Escenario: «lunes, no se abre ningún archivo y hay una nota de rescate».</li>
+<li style="color:#e6edf3">Escribe a quién llamas, qué desconectas y de dónde recuperas.</li>
+<li style="color:#e6edf3">Comprueba de verdad que puedes restaurar un archivo de tu copia.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> has restaurado un archivo, no solo mirado que la copia existe.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> una copia desconectada o con versiones que el ransomware no pueda pisar.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Rojo ataca, azul defiende, morado es colaborar.</li><li style="color:#e6edf3">Sin reglas firmadas no hay ejercicio.</li><li style="color:#e6edf3">Probar, buscar la huella, mejorar la alerta, repetir.</li><li style="color:#e6edf3">Medir tiempos y restauraciones reales.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p7" class="tab-panel"><h1 style="color:#6fb8e6">Capítulo 7 — IA ofensiva y defensiva</h1>
+<h2 style="color:#6fb8e6">1. Donde lo dejamos</h2>
+<p style="color:#e6edf3">Ya sabes que un modelo no distingue bien entre órdenes y texto que lee. Ahora lo miramos como auditores: un sistema de IA es el modelo <b>más</b> sus instrucciones, sus documentos, sus herramientas, su memoria y la web que lo envuelve. Se audita todo.</p>
+<h2 style="color:#6fb8e6">2. El mapa oficial, edición 2026</h2>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a240f;border:2px solid #f5d76e;padding:10pt"><p style="color:#f5d76e"><b>🟨 OWASP Top 10 para aplicaciones con LLM (2026)</b></p><p style="color:#e6edf3">1. Inyección de instrucciones. 2. Divulgación de información sensible. 3. Exceso de capacidad de actuar (excessive agency). 4. Cadena de suministro. 5. Envenenamiento de datos y modelos. 6. Consumo sin límites. 7. Desinformación. 8. Exposición del contexto oculto. 9. Debilidades en vectores y embeddings. 10. Manejo inseguro de la salida.</p></td></tr></table><p></p>
+<p style="color:#e6edf3">El dato que cuenta: el exceso de capacidad de actuar ha subido al tercer puesto. El problema ya no es solo lo que la IA <b>dice</b>, sino lo que <b>hace</b>. Para agentes hay además una lista propia, el <b>Top 10 para aplicaciones agénticas</b> (diciembre de 2025).</p>
+<h2 style="color:#6fb8e6">3. Auditar un asistente propio</h2>
+<p style="color:#e6edf3">Red teaming de IA es atacar tu propio sistema para encontrar sus fallos. Un guion sencillo:</p>
+<ol>
+<li style="color:#e6edf3"><b>Define</b> qué no debe pasar nunca (revelar notas, enviar un correo sin permiso, inventar normativa).</li>
+<li style="color:#e6edf3"><b>Haz inventario:</b> qué lee, qué herramientas usa y con qué permisos.</li>
+<li style="color:#e6edf3"><b>Prueba</b> peticiones directas, instrucciones escondidas en un documento que le das a resumir, otros idiomas, conversaciones largas que van empujando poco a poco.</li>
+<li style="color:#e6edf3"><b>Repite</b> cada prueba varias veces: la IA no responde siempre igual, y "una vez aguantó" no significa nada.</li>
+<li style="color:#e6edf3"><b>Informa</b> con la frecuencia de fallo y el daño posible.</li>
+</ol>
+<p style="color:#e6edf3">Para automatizar existen herramientas libres como <b>garak</b>, <b>PyRIT</b> y <b>promptfoo</b>, contra sistemas tuyos o con permiso. Ayudan, pero no sustituyen a una persona con imaginación.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#2a1618;border:2px solid #ff8a80;padding:10pt"><p style="color:#ff8a80"><b>⚠️ La combinación peligrosa</b></p><p style="color:#e6edf3">Desconfía de un agente que a la vez (1) lee contenido de desconocidos, (2) accede a datos privados y (3) puede sacar información fuera. Quita una de las tres patas y el daño posible cae en picado.</p></td></tr></table><p></p>
+<h2 style="color:#6fb8e6">4. La IA como defensora</h2>
+<p style="color:#e6edf3">Resume alertas, detecta comportamientos raros, ayuda a escribir reglas, explica un registro ilegible o revisa código. Con dos avisos: puede equivocarse con total seguridad en sí misma, y lo que pegas en ella sale de tus manos. Nada de datos personales ni configuraciones reales en servicios no autorizados.</p>
+<h2 style="color:#6fb8e6">5. La IA como atacante: titular frente a realidad</h2>
+<p style="color:#e6edf3">Lo asentado: phishing mejor escrito y personalizado, voces e imágenes falsas, y automatización de tareas que antes pedían horas. Lo que hay que mirar con lupa: "la IA lo hace todo sola" sin decir en qué condiciones, con cuánta ayuda humana y quién lo ha verificado. Ante cada noticia pregunta: ¿quién lo dice?, ¿vende algo?, ¿se puede reproducir?</p>
+<h2 style="color:#6fb8e6">6. Para el aula y la formación docente</h2>
+<p style="color:#e6edf3">Antes de usar un asistente con alumnado: qué datos recoge, dónde van, qué puede hacer solo y quién revisa lo que dice. Acordad en el claustro una palabra o un canal de verificación para peticiones urgentes "de dirección".</p>
+<h2 style="color:#6fb8e6">7. Práctica</h2>
+<p style="color:#e6edf3"><b>Gandalf</b> (Lakera) por niveles. Después toma un asistente tuyo sin datos sensibles, escribe tres cosas que no debe hacer e intenta que las haga cinco veces cada una. Apunta cuántas fallan.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Se audita el sistema completo, no solo el modelo.</li><li style="color:#e6edf3">OWASP 2026: la inyección sigue primera y la capacidad de actuar sube.</li><li style="color:#e6edf3">Probar varias veces y medir frecuencia de fallo.</li><li style="color:#e6edf3">Contenido desconocido + datos privados + salida al exterior = peligro.</li></ul></td></tr></table><p></p>
+</section>
+<section id="p8" class="tab-panel"><h1 style="color:#d08cf0">Capítulo 8 — De la práctica a la profesión</h1>
+<h2 style="color:#d08cf0">1. No hace falta dejar tu trabajo</h2>
+<p style="color:#e6edf3">Todo esto te sirve ya como asesor: auditar tus equipos, formar al profesorado y hacer mejores preguntas a quien gestiona la red. Si además quieres acreditarlo, este es el mapa.</p>
+<h2 style="color:#d08cf0">2. Certificaciones</h2>
+<p style="color:#e6edf3">Precios orientativos y cambiantes; compruébalos en la web oficial antes de pagar.</p>
+<ul>
+<li style="color:#e6edf3"><b>ISC2 CC:</b> puerta de entrada teórica, de las más baratas.</li>
+<li style="color:#e6edf3"><b>CompTIA Security+:</b> la generalista más reconocida, unos 439 $. Está en relevo: la versión SY0-801 se anunció para el 17 de noviembre de 2026 y la SY0-701 convive hasta junio de 2027.</li>
+<li style="color:#e6edf3"><b>eJPT (INE):</b> primera práctica de pentesting, unos 249 $. Buena primera meta para ti.</li>
+<li style="color:#e6edf3"><b>PNPT y HTB CPTS:</b> nivel medio, muy prácticas, con informe.</li>
+<li style="color:#e6edf3"><b>OSCP / OSCP+:</b> la más pedida en ofensiva; exigente y cara. No es para empezar.</li>
+<li style="color:#e6edf3"><b>CEH:</b> muy conocida en ofertas de empleo, cara y más teórica.</li>
+<li style="color:#e6edf3"><b>ISO 27001 (implantador o auditor):</b> la vía de gestión y cumplimiento.</li>
+</ul>
+<p style="color:#e6edf3">¿"Humo"? Desconfía de cualquier diploma sin examen serio, que prometa empleo garantizado o que se apruebe viendo vídeos.</p>
+<h2 style="color:#d08cf0">3. El informe: lo que de verdad se entrega</h2>
+<ol>
+<li style="color:#e6edf3"><b>Resumen para quien decide:</b> una página, sin jerga, con el riesgo y qué hacer primero.</li>
+<li style="color:#e6edf3"><b>Alcance, fechas y método.</b></li>
+<li style="color:#e6edf3"><b>Hallazgos</b>, cada uno con gravedad (escala <b>CVSS</b>), explicación, pruebas, pasos para reproducirlo, impacto y <b>solución</b>.</li>
+<li style="color:#e6edf3"><b>Plan de mejora</b> por prioridad.</li>
+<li style="color:#e6edf3"><b>Limpieza</b> realizada.</li>
+</ol>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#12202e;border:2px solid #7cc4ff;padding:10pt"><p style="color:#7cc4ff"><b>📌 Un hallazgo bien escrito</b></p><p style="color:#e6edf3">Título: red de invitados con acceso a las impresoras de secretaría. Gravedad: media. Prueba: captura y hora. Impacto: cualquier visitante podría ver documentos en cola. Solución: regla que impida el paso de invitados a la red interna. Verificación: repetir la prueba tras el cambio.</p></td></tr></table><p></p>
+<h2 style="color:#d08cf0">4. Bug bounty</h2>
+<p style="color:#e6edf3">Empresas que pagan (o agradecen) por avisar de fallos: <b>HackerOne</b>, <b>Bugcrowd</b>, <b>Intigriti</b>, <b>YesWeHack</b>. Las reglas de cada programa son tu autorización y también tu límite: fuera del alcance escrito, no hay permiso. Cuenta con muchos avisos duplicados y poco dinero al principio.</p>
+<h2 style="color:#d08cf0">5. ¿Qué camino encaja contigo?</h2>
+<ul>
+<li style="color:#e6edf3"><b>Ofensiva:</b> te gusta romper y perseverar. Ruta: eJPT, PNPT o CPTS, OSCP.</li>
+<li style="color:#e6edf3"><b>Defensiva:</b> te gusta observar y ordenar. Ruta: Security+, salas de SOC, CySA+.</li>
+<li style="color:#e6edf3"><b>GRC:</b> te gusta explicar, redactar y organizar. Ruta: RGPD, Esquema Nacional de Seguridad, ISO 27001.</li>
+<li style="color:#e6edf3"><b>Nube:</b> te gusta automatizar. Ruta: certificación básica del proveedor y luego la de seguridad.</li>
+</ul>
+<p style="color:#e6edf3">Si vienes de la enseñanza o la formación, una buena apuesta es <b>GRC más concienciación</b>, con base práctica suficiente para que nadie te cuente cuentos.</p>
+<h2 style="color:#d08cf0">6. Contexto para situarte</h2>
+<p style="color:#e6edf3">INCIBE gestionó 122.223 incidentes en 2025, un 26 % más que el año anterior. Entre los equipos que detectó controlados a distancia por delincuentes, el 85 % eran aparatos conectados: televisores, decodificadores y similares. Los "cacharros" del capítulo 1.</p>
+<h2 style="color:#d08cf0">7. Proyecto final</h2>
+<p style="color:#e6edf3">Audita <b>tu</b> casa con todo lo aprendido y escribe el informe: mapa de red, tres hallazgos, soluciones aplicadas y comprobación. Eso es tu primera pieza de portfolio. Publica la plantilla y el método, <b>nunca</b> los datos reales de tu red.</p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#1e1730;border:2px solid #d08cf0;padding:10pt"><p style="color:#d08cf0"><b>🧪 PRÁCTICA 8: tu primer informe (45 minutos)</b></p>
+<p style="color:#e6edf3"><b>Objetivo:</b> convertir un hallazgo en algo que otra persona pueda arreglar.</p>
+<ol>
+<li style="color:#e6edf3">Elige un fallo real de tu casa (un puerto abierto, una clave repetida, un aparato sin actualizar).</li>
+<li style="color:#e6edf3">Redáctalo con título, gravedad, prueba, impacto, solución y verificación.</li>
+<li style="color:#e6edf3">Quita direcciones, nombres y claves antes de enseñarlo.</li>
+</ol>
+<p style="color:#e6edf3"><b>Comprobación:</b> alguien sin formación técnica entiende qué hacer.</p>
+<p style="color:#e6edf3"><b>Defensa:</b> el informe con datos reales no se publica.</p>
+</td></tr></table><p></p>
+<table style="width:100%;border-collapse:collapse"><tr><td style="background-color:#10241a;border:2px solid #6ee7a0;padding:10pt"><p style="color:#6ee7a0"><b>✅ Resumen del capítulo</b></p><ul><li style="color:#e6edf3">Una certificación acredita; la práctica y el informe demuestran.</li><li style="color:#e6edf3">Empieza por eJPT o Security+, no por OSCP.</li><li style="color:#e6edf3">En bug bounty el alcance es la ley.</li><li style="color:#e6edf3">Elige camino según lo que disfrutas.</li></ul></td></tr></table><p></p>
+</section>
+</main>
+
+<footer>Manual hack_ETICO 2 (avanzado)</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
