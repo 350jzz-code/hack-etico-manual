@@ -10,7 +10,7 @@
 
 <header class="site-hero">
   <h1>MANUAL hack_ETICO</h1>
-  <p>Curso de iniciación al hacking ético y la ciberseguridad</p>
+  <p>Curso de iniciación al hacking ético y la ciberseguridad · versión 4</p>
 </header>
 
 <nav class="tabs">
@@ -28,7 +28,7 @@
 <main>
 
 <section id="inicio" class="tab-panel active">
-<h1 style="color:#1b3a5c;">Bienvenida</h1>
+<h1 style="color:#9db8ff;">Bienvenida</h1>
 <p>Este manual te lleva paso a paso desde cero hasta tener una base sólida de ciberseguridad y hacking ético: qué es, cómo funciona por dentro una red, cómo se protege (y se ataca, siempre con permiso) una web, qué puede averiguar cualquiera sobre ti con información pública, cómo proteger tu móvil y tus cuentas, y cómo se aplica todo esto al mundo de la inteligencia artificial.</p>
 <p>Cada capítulo sigue el mismo esquema: un concepto explicado con ejemplos reales, el vocabulario necesario resaltado en sus propias cajas, casos documentados que muestran por qué importa, y un resumen al final para repasar rápido.</p>
 
@@ -40,7 +40,7 @@
   <div class="legend-item"><span class="dot" style="background:#1e8449;"></span> Resumen del capítulo — repaso rápido antes de seguir</div>
 </div>
 
-<h2 style="color:#1b3a5c; margin-top:34px;">Índice de capítulos</h2>
+<h2 style="color:#9db8ff; margin-top:34px;">Índice de capítulos</h2>
 <div class="chapter-grid">
 <div class="chapter-card" style="border-left-color:#2c3e82;" data-goto="cap1"><span class="chapter-num" style="background:#2c3e82;">1</span><span class="chapter-label">Ética y método</span></div>
 <div class="chapter-card" style="border-left-color:#1f7a8c;" data-goto="cap2"><span class="chapter-num" style="background:#1f7a8c;">2</span><span class="chapter-label">Redes</span></div>
@@ -54,8 +54,8 @@
 </section>
 
 <section id="cap1" class="tab-panel">
-<h1 style="color:#2c3e82; border-bottom:4px solid #2c3e82; padding-bottom:6px;">Capítulo 1 — Punto de partida: ética, reglas y método</h1>
-<h2 style="color:#2c3e82;">1. ¿Qué es esto del "hacking ético"?</h2>
+<h1 style="color:#8ea2ff; border-bottom:4px solid #2c3e82; padding-bottom:6px;">Capítulo 1 — Punto de partida: ética, reglas y método</h1>
+<h2 style="color:#8ea2ff;">1. ¿Qué es esto del "hacking ético"?</h2>
 <p>Si le preguntas a alguien por la calle qué es un hacker, probablemente te describa a un encapuchado tecleando en verde sobre fondo negro, robando bancos en segundos. Eso es casi todo mentira, pero la pregunta real que esconde es interesante: ¿cómo entra alguien en un sistema que no debería poder abrir?</p>
 <p>La respuesta corta es: casi siempre, por un fallo que nadie reparó a tiempo. Un <strong>hacker ético</strong> es la persona a la que se le paga (o que practica por su cuenta, con permiso) para encontrar esos fallos antes de que lo haga alguien con malas intenciones, y decirle al dueño del sistema "mira, por aquí se puede entrar, tápalo". Es el mismo trabajo que haría un ladrón, pero avisando en vez de robando. Por eso en el sector se dice que solo hay hackers: quien usa esa habilidad para hacer daño no es un "hacker de sombrero negro", es sencillamente un <strong>ciberdelincuente</strong>. El término "hacker" en origen ni siquiera tenía que ver con delinquir: significaba alguien que entiende un sistema tan a fondo que puede hacerle cosas que sus creadores no previeron, para bien o para mal.</p>
 <p>¿Y por qué merece la pena aprender esto? Por dos razones muy prácticas:</p>
@@ -64,33 +64,33 @@
 <li>Porque es, literalmente, un oficio con demanda: hay más puestos de ciberseguridad abiertos que gente preparada para cubrirlos, y no hace falta ser un genio de las matemáticas para empezar — hace falta curiosidad, paciencia, y aprender Linux y redes desde cero, como vamos a hacer aquí.</li>
 </ul>
 
-<h2 style="color:#2c3e82;">2. Antes de nada: las reglas que no se saltan nunca</h2>
+<h2 style="color:#8ea2ff;">2. Antes de nada: las reglas que no se saltan nunca</h2>
 <p>Esto no es una advertencia decorativa. Las herramientas que vas a conocer en este curso sirven exactamente igual para proteger que para delinquir; la diferencia la pone el permiso.</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ REGLA DE ORO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ REGLA DE ORO</p>
 <p style="margin:0;">Solo se practica en <strong>equipos propios</strong>, en <strong>laboratorios</strong> hechos para eso (hay plataformas gratuitas pensadas exactamente para esto, como TryHackMe o Dockerlabs) o con <strong>autorización escrita explícita</strong> del dueño del sistema. Probar "a ver qué pasa" contra la wifi del vecino, la web del instituto o la red de cualquier empresa sin permiso no es una travesura: es un delito. En todo este manual, cuando aparezca una dirección IP o una web de ejemplo, será siempre de un laboratorio legal — nunca de un sitio real sin permiso.</p>
 </td></tr>
 </table>
 
 <p>Una curiosidad que te vendrá bien saber ya, porque seguro que la has oído: eso de "tengo tu IP y te voy a hackear" que se dice a veces en un chat de un videojuego es, en el 99% de los casos, un farol. Tu IP pública es la de tu router, no la de tu móvil u ordenador; con ella como mucho se puede saber el país y la ciudad aproximada de tu proveedor de internet, no tu casa ni tu nombre. Además hoy en día muchos proveedores reparten la misma IP pública entre varios clientes a la vez (se llama <strong>CGNAT</strong>), así que ni siquiera identifica a un único hogar. Y reiniciar el router suele cambiarla. Saberlo no es solo una curiosidad: es tu primera lección de que en ciberseguridad casi todo lo que la gente da por verdad absoluta merece comprobarse.</p>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 EL MARCO LEGAL, EN CONCRETO (no es solo "es un delito")</p>
-<p style="margin:0 0 8px 0;">En España, acceder sin autorización a un sistema informático ajeno, aunque no se borre ni se copie nada, está castigado por el <strong>Código Penal</strong> (artículo 197 bis, dentro de los delitos contra la intimidad y el artículo 18 de la Constitución): basta con "facilitar el acceso" o "mantenerse dentro" sin permiso para que sea delito, independientemente de la intención con la que se haga. Interceptar comunicaciones ajenas (artículo 197) y dañar o sabotear sistemas (artículo 264, el que cubre el ransomware y los ataques DoS) tienen sus propios artículos, con penas que pueden incluir prisión.</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 EL MARCO LEGAL, EN CONCRETO (no es solo "es un delito")</p>
+<p style="margin:0 0 8px 0;">En España, acceder a un sistema de información <strong>vulnerando las medidas de seguridad</strong> establecidas para impedirlo y <strong>sin estar autorizado</strong> (o mantenerse dentro contra la voluntad de su dueño, o facilitar a otro el acceso) es delito según el <strong>Código Penal</strong>, artículo 197 bis, aunque no se borre ni se copie nada y aunque la intención sea «solo mirar». Que la protección sea floja no te salva. Interceptar comunicaciones ajenas (artículos 197 y 197 bis), dañar datos o programas (artículo 264, donde encaja el ransomware) e interrumpir el funcionamiento de un sistema (artículo 264 bis, donde encajan los ataques DoS) tienen además sus propias penas, que pueden incluir prisión.</p>
 <p style="margin:0 0 8px 0;">Para el trabajo de OSINT del capítulo 5, el <strong>RGPD</strong> (Reglamento General de Protección de Datos) es la norma clave: tratar datos personales de otra persona sin una base legal (y la curiosidad no lo es) puede acarrear sanciones administrativas, aparte de la vía penal.</p>
 <p style="margin:0;">Un detalle importante y poco conocido: incluso un <strong>pentest autorizado</strong> necesita ese permiso por escrito, firmado por quien de verdad tiene potestad para darlo (no vale el "sí" verbal de un compañero de trabajo) y con un alcance (scope) bien definido — qué sistemas sí, cuáles no, en qué fechas. Salirte de ese alcance, aunque tengas autorización para otra parte, vuelve a ser delito. Esto es, en la práctica, lo primero que se firma en cualquier trabajo profesional de hacking ético.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#2c3e82;">3. El vocabulario básico (con ejemplos que se entienden a la primera)</h2>
+<h2 style="color:#8ea2ff;">3. El vocabulario básico (con ejemplos que se entienden a la primera)</h2>
 <p>Antes de seguir, cuatro palabras que vas a ver constantemente, explicadas con un candado de bicicleta:</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: el candado de bicicleta</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: el candado de bicicleta</p>
 <p style="margin:0 0 8px 0;"><strong>Vulnerabilidad</strong>: el defecto de fábrica del candado. Puede que se abra con cualquier llave parecida, o que el mecanismo ceda si le das un golpe seco. Existe aunque nadie lo haya usado todavía.</p>
 <p style="margin:0 0 8px 0;"><strong>Exploit</strong>: la técnica o la herramienta concreta que aprovecha ese defecto — el "clip doblado" que encaja justo en el mecanismo y lo abre.</p>
 <p style="margin:0 0 8px 0;"><strong>Payload</strong>: lo que haces una vez que el candado ya está abierto — llevarte la bici, o simplemente dejar una nota diciendo "esto estaba mal cerrado, avisa al dueño".</p>
@@ -109,14 +109,14 @@
 <li>El <strong>ransomware</strong> cifra todos tus archivos y pide un rescate para devolvértelos.</li>
 </ul>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ LA DEFENSA MÁS IMPORTANTE DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ LA DEFENSA MÁS IMPORTANTE DEL CAPÍTULO</p>
 <p style="margin:0;">Contra el ransomware: pagar no garantiza nada, y la única protección de verdad son las <strong>copias de seguridad guardadas fuera del propio ordenador</strong> (en otro disco, en la nube). Si el ransomware también puede cifrar tu copia de seguridad, no te ha servido de nada tenerla en el mismo sitio.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#2c3e82;">4. El método: las cinco fases que sigue cualquier profesional</h2>
+<h2 style="color:#8ea2ff;">4. El método: las cinco fases que sigue cualquier profesional</h2>
 <p>Da igual que el objetivo sea una web, una red wifi o un servidor: todo pentester (quien hace pruebas de intrusión autorizadas) sigue, con distintos nombres según quién lo explique, el mismo esqueleto de cinco fases:</p>
 <ol>
 <li><strong>Reconocimiento</strong>: mirar desde fuera, sin tocar nada todavía. ¿Qué información pública hay sobre el objetivo?</li>
@@ -127,11 +127,11 @@
 </ol>
 <p>Este esqueleto es el que vamos a repetir, módulo tras módulo, en el formato de cada sesión de este curso: <strong>objetivo → concepto → práctica → comprobación → defensa → siguiente paso</strong>. La "comprobación" es tu fase 4 en miniatura, y la "defensa" es tu fase 5.</p>
 
-<h2 style="color:#2c3e82;">5. Un caso real para que veas el "para qué": EternalBlue y WannaCry</h2>
+<h2 style="color:#8ea2ff;">5. Un caso real para que veas el "para qué": EternalBlue y WannaCry</h2>
 <p>En 2017 se filtró una herramienta de ataque, <strong>EternalBlue</strong>, que aprovechaba un fallo (identificado como MS17-010) en cómo Windows compartía archivos en red. Pocas semanas después, ese mismo fallo fue el motor del ransomware <strong>WannaCry</strong>, que cifró los ordenadores de hospitales británicos (obligando a cancelar operaciones y citas), empresas de telecomunicaciones y organismos en más de 150 países, en cuestión de horas.</p>
 <p>¿Por qué pudo pasar algo así? Porque Microsoft ya había publicado el parche dos meses antes del ataque, pero muchísimos equipos seguían sin ese parche instalado. La lección no es técnica, es de sentido común, y la vas a leer muchas veces en este manual: <strong>casi ningún ataque masivo usa magia; usa un fallo ya conocido y ya solucionado, contra alguien que no actualizó a tiempo.</strong></p>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 COMANDO (todavía no lo ejecutamos — solo para entender el porqué)</p>
 <p style="margin:0; font-family:'Courier New', monospace; color:#e8e8e8; font-size:11pt;">nmap -p445 --script smb-vuln-ms17-010 &lt;IP&gt;</p>
@@ -140,7 +140,7 @@
 
 <p>Esto le pide a la herramienta Nmap (la vas a conocer bien en el módulo de redes) que compruebe específicamente el puerto 445 en busca de ese fallo. Si la respuesta dice "VULNERABLE", ese equipo sigue expuesto. La primera vez que de verdad escribas un comando en una terminal será ya en el módulo correspondiente, con tiempo para explicarte cada opción antes de teclearla, y siempre dentro de un laboratorio legal.</p>
 
-<h2 style="color:#2c3e82;">6. ¿Y después? El mapa de lo que viene</h2>
+<h2 style="color:#8ea2ff;">6. ¿Y después? El mapa de lo que viene</h2>
 <ul>
 <li><strong>Redes (módulo 2)</strong>: cómo "hablan" entre sí los ordenadores — direcciones IP, puertos, el famoso saludo de tres pasos de TCP.</li>
 <li><strong>Linux y terminal (módulo 3)</strong>: el sistema operativo que vas a usar como "mesa de trabajo" del hacker ético (con Kali Linux) y cómo moverte escribiendo comandos en vez de hacer clic.</li>
@@ -152,7 +152,7 @@
 </ul>
 <p>Este orden no es arbitrario: cada módulo necesita lo que viste en el anterior.</p>
 
-<h2 style="color:#2c3e82;">7. ¿A qué te puedes dedicar con esto?</h2>
+<h2 style="color:#8ea2ff;">7. ¿A qué te puedes dedicar con esto?</h2>
 <ul>
 <li><strong>Seguridad ofensiva</strong>: pentesting, "red team", búsqueda de fallos a cambio de recompensa ("bug bounty").</li>
 <li><strong>Seguridad defensiva</strong>: el "blue team", quienes vigilan en tiempo real si alguien está atacando.</li>
@@ -160,9 +160,16 @@
 <li>Seguridad en la nube, análisis forense, análisis de malware... cada una es casi una profesión en sí misma.</li>
 </ul>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 1: tu contrato contigo (10 minutos)</p>
+<p><strong>Objetivo:</strong> dejar escrito dónde vas a practicar antes de tocar nada.</p><ol><li>Haz una lista de «sí»: tus equipos personales y los laboratorios en línea.</li><li>Haz una lista de «no»: redes del trabajo o de centros, wifi ajenas, cualquier web sin permiso.</li><li>Escribe qué equipo usarás y de quién es.</li></ol><p><strong>Comprobación:</strong> ante «¿puedo escanear la wifi de la cafetería?», tu lista responde que no sin pensarlo.</p><p><strong>Defensa:</strong> la misma lista te protege a ti: es tu alcance por escrito.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>Hacking ético = encontrar fallos con permiso, para avisar, no para dañar.</li>
 <li>Regla innegociable: solo en tus equipos, en laboratorios legales, o con autorización escrita.</li>
@@ -182,18 +189,18 @@
 </div>
 </section>
 <section id="cap2" class="tab-panel">
-<h1 style="color:#1f7a8c; border-bottom:4px solid #1f7a8c; padding-bottom:6px;">Capítulo 2 — Redes</h1>
-<h2 style="color:#1f7a8c;">1. ¿Por qué empezamos aquí y no directamente "hackeando" algo?</h2>
+<h1 style="color:#5ecfe0; border-bottom:4px solid #1f7a8c; padding-bottom:6px;">Capítulo 2 — Redes</h1>
+<h2 style="color:#5ecfe0;">1. ¿Por qué empezamos aquí y no directamente "hackeando" algo?</h2>
 <p>Imagina que quieres aprender a reparar coches pero no sabes cómo funciona un motor. Las redes son el motor de todo lo que viene después: cada ataque, cada herramienta, cada "truco" de hacking que vayas a ver en este curso, en el fondo, es alguien aprovechándose de cómo hablan entre sí los ordenadores. Si entiendes esa conversación, entender el ataque es casi automático; si no, cada técnica nueva te parecerá magia que hay que memorizar de cero.</p>
 <p>La idea central es sencilla: dos ordenadores que se comunican son, ni más ni menos, como dos personas enviándose cartas por correo. Necesitan una dirección, un formato acordado y un idioma común. Eso es, con otro nombre, exactamente lo que hace internet.</p>
 
-<h2 style="color:#1f7a8c;">2. Direcciones: la IP y los puertos</h2>
+<h2 style="color:#5ecfe0;">2. Direcciones: la IP y los puertos</h2>
 <p>Cada dispositivo conectado a una red tiene una <strong>dirección IP</strong>, un número que lo identifica (algo así como 192.168.1.25). Es literalmente una dirección postal.</p>
 <p>Pero una casa tiene varias puertas, y cada una se usa para algo distinto. En un ordenador, esas "puertas" son los <strong>puertos</strong>: números del 0 al 65.535 que identifican qué programa debe recibir los datos que llegan.</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: puertos que ya vas a reconocer</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: puertos que ya vas a reconocer</p>
 <p style="margin:0 0 6px 0;"><strong>Puerto 80</strong> — tráfico web normal (HTTP).</p>
 <p style="margin:0 0 6px 0;"><strong>Puerto 443</strong> — la misma puerta, pero cifrada (HTTPS) — el candadito del navegador.</p>
 <p style="margin:0 0 6px 0;"><strong>Puerto 22</strong> — SSH, para controlar un ordenador en remoto (capítulo 3).</p>
@@ -203,7 +210,7 @@
 
 <p>¿Por qué te interesa esto como futuro defensor? Porque la primera pregunta que se hace cualquier atacante (y cualquier auditor de seguridad) al mirar un objetivo es: "¿qué puertas tiene abiertas esta casa, y qué hay detrás de cada una?".</p>
 
-<h2 style="color:#1f7a8c;">3. El "apretón de manos": cómo se ponen de acuerdo dos ordenadores</h2>
+<h2 style="color:#5ecfe0;">3. El "apretón de manos": cómo se ponen de acuerdo dos ordenadores</h2>
 <p>Cuando entras a una web, tu ordenador y el servidor primero se saludan, un poco como cuando llamas a alguien por teléfono y esperas a que diga "¿diga?" antes de hablar. Ese saludo se llama <strong>three-way handshake</strong> (apretón de manos de tres pasos):</p>
 <ol>
 <li>Tu ordenador manda un paquete especial llamado <strong>SYN</strong> ("¿quieres hablar conmigo?").</li>
@@ -212,25 +219,25 @@
 </ol>
 <p>Este mecanismo pertenece a un protocolo llamado <strong>TCP</strong>. Existe un hermano más simple, <strong>UDP</strong>, que no hace este saludo ni comprueba que todo llegue: es más rápido pero menos fiable, y se usa donde perder un trocito no es grave, como una videollamada.</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ POR QUÉ IMPORTA: SYN flooding</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ POR QUÉ IMPORTA: SYN flooding</p>
 <p style="margin:0;">Un ataque clásico de denegación de servicio consiste en mandar miles de "SYN" sin completar nunca el tercer paso — como si mil personas llamaran a la vez a una centralita y colgaran justo antes de hablar: la centralita se queda ocupada esperando y no puede atender llamadas reales. Es la base de muchos ataques <strong>DoS/DDoS</strong> que verás más adelante.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1f7a8c;">4. Capas: por qué nadie entiende internet entero, y no pasa nada</h2>
+<h2 style="color:#5ecfe0;">4. Capas: por qué nadie entiende internet entero, y no pasa nada</h2>
 <p>Internet se divide conceptualmente en <strong>capas</strong>, como las de una tarta: cada capa hace su trabajo sin preocuparse de cómo funcionan las demás. El modelo más citado es el <strong>modelo OSI</strong>, de siete capas. Lo importante no es memorizarlas de carrerilla, sino quedarte con la idea: cuando algo falla, un buen técnico sabe en qué capa mirar primero en vez de mirar todo a la vez a ciegas.</p>
 
-<h2 style="color:#1f7a8c;">5. Verlo con tus propios ojos: Wireshark</h2>
-<p>Para eso existe <strong>Wireshark</strong>, un programa gratuito que "escucha" el tráfico de tu propia red y te lo muestra paquete a paquete. No vamos a instalarlo todavía (eso llega en el módulo de Linux), pero quédate con la idea de qué vas a buscar: localizar el saludo de tres pasos (SYN, SYN-ACK, ACK) de una conexión real.</p>
+<h2 style="color:#5ecfe0;">5. Verlo con tus propios ojos: Wireshark</h2>
+<p>Para eso existe <strong>Wireshark</strong>, un programa gratuito que "escucha" el tráfico de tu propia red y te lo muestra paquete a paquete. Lo instalarás en la práctica del final del capítulo; quédate con la idea de qué vas a buscar: localizar el saludo de tres pasos (SYN, SYN-ACK, ACK) de una conexión real.</p>
 
-<h2 style="color:#1f7a8c;">6. El candado del navegador, por dentro: qué es cifrar</h2>
+<h2 style="color:#5ecfe0;">6. El candado del navegador, por dentro: qué es cifrar</h2>
 <p>Llevas todo el capítulo viendo el candadito de HTTPS (puerto 443) sin que te haya explicado qué hace de verdad. Vale la pena pararse aquí, porque vas a usar estas ideas constantemente en el resto del curso.</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: cifrar, hashear y firmar no son lo mismo</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: cifrar, hashear y firmar no son lo mismo</p>
 <p style="margin:0 0 8px 0;"><strong>Cifrado simétrico</strong>: una misma clave sirve para cifrar y para descifrar — como una caja fuerte con una sola llave, que hay que compartir con quien vaya a abrirla. Rápido, pero tienes el problema de cómo le haces llegar esa llave a la otra persona sin que nadie la intercepte por el camino.</p>
 <p style="margin:0 0 8px 0;"><strong>Cifrado asimétrico</strong>: cada persona tiene dos claves distintas y matemáticamente enlazadas — una <strong>pública</strong> (la puedes repartir a cualquiera, como un buzón abierto en el que todos pueden meter cartas) y una <strong>privada</strong> (solo tú la tienes, y solo ella abre lo que se cerró con la pública). Esto resuelve el problema de repartir una llave secreta: nunca hace falta compartir la parte privada. Es, por ejemplo, lo que hace posible tu clave SSH del capítulo 3.</p>
 <p style="margin:0 0 8px 0;"><strong>Hash</strong>: una huella digital de un archivo o un texto — una función que convierte cualquier cosa en una cadena de longitud fija, de forma que cambiar una sola letra del original cambia por completo el resultado, y es prácticamente imposible ir "hacia atrás" (del hash al texto original). Por eso las webs bien hechas no guardan tu contraseña, guardan su hash: si roban la base de datos, no tienen tu contraseña real, solo su huella.</p>
@@ -238,29 +245,36 @@
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CÓMO SE USA ESTO EN EL CANDADO (HTTPS/TLS)</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CÓMO SE USA ESTO EN EL CANDADO (HTTPS/TLS)</p>
 <p style="margin:0;">Cuando tu navegador se conecta a una web por HTTPS, primero usa cifrado asimétrico solo para ponerse de acuerdo, de forma segura, en una clave simétrica temporal (porque lo asimétrico es más lento); a partir de ahí, toda la conversación va cifrada con esa clave temporal, mucho más rápida. El <strong>certificado</strong> que ves si haces clic en el candadito es, en el fondo, la clave pública de esa web <strong>firmada digitalmente</strong> por una entidad de confianza (una Autoridad de Certificación), que es quien garantiza que esa clave pública pertenece de verdad a quien dice ser — y no a un atacante haciéndose pasar por la web.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ POR QUÉ TE INTERESA COMO DEFENSOR</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ POR QUÉ TE INTERESA COMO DEFENSOR</p>
 <p style="margin:0;">Un hash mal elegido (de los antiguos, como MD5 o SHA-1) se puede "romper" hoy con hardware normal en tiempos razonables; por eso herramientas como <strong>Hashcat</strong> (que verás en el capítulo 8) sirven tanto para comprobar que una contraseña filtrada era débil como para que un atacante la recupere. Y una web sin HTTPS (sin ese candado) manda todo en texto plano: cualquiera "escuchando" la red, con algo como Wireshark, puede leer literalmente lo que escribes.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 2: mira tu propia red (30 minutos)</p>
+<p><strong>Objetivo:</strong> reconocer tu IP, tu router y el saludo TCP. Solo en tu casa y en tu equipo.</p><ol><li>Abre Terminal en el Mac. <code>ipconfig getifaddr en0</code> muestra tu IP en la red (si no sale nada, prueba con en1).</li><li><code>route -n get default</code> muestra, en «gateway», la dirección de tu router.</li><li><code>ping -c 4 apple.com</code> manda cuatro «¿estás ahí?» y mide cuánto tarda la respuesta.</li><li><code>dig apple.com +short</code> pregunta qué IP hay detrás de ese nombre.</li><li>Opcional: instala Wireshark desde wireshark.org (pide contraseña de administrador), captura en tu wifi, abre una web y escribe el filtro <code>tcp.flags.syn == 1</code>. Para la captura y ciérrala al terminar.</li></ol><p><strong>Comprobación:</strong> sabes decir tu IP y la de tu router, y en la captura ves paquetes SYN y SYN, ACK.</p><p><strong>Defensa:</strong> nunca captures en una red que no sea tuya; las capturas contienen información y no se comparten.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>Toda comunicación en red necesita una dirección (IP) y una "puerta" concreta (puerto): 80/443 web, 22 SSH, 445 Windows.</li>
 <li>Antes de enviar datos, dos ordenadores se saludan con el three-way handshake (SYN, SYN-ACK, ACK) de TCP; UDP es la versión sin saludo ni garantías.</li>
 <li>Un ataque de denegación de servicio puede ser tan simple como mandar saludos que nunca se completan (SYN flooding).</li>
 <li>Internet se entiende por capas (modelo OSI): cada una hace su parte sin que las demás necesiten saber cómo.</li>
-<li>Wireshark te deja ver ese tráfico en directo; lo instalaremos y lo usaremos de verdad en el próximo módulo.</li>
+<li>Wireshark te deja ver ese tráfico en directo; tienes la práctica guiada justo encima de este resumen.</li>
 <li>Cifrado simétrico (una llave), asimétrico (pública + privada) y hash (huella irreversible) son la base de HTTPS, SSH y de cómo se guardan bien las contraseñas.</li>
 </ul>
 </td></tr>
@@ -273,21 +287,21 @@
 </div>
 </section>
 <section id="cap3" class="tab-panel">
-<h1 style="color:#6a4c93; border-bottom:4px solid #6a4c93; padding-bottom:6px;">Capítulo 3 — Linux y terminal</h1>
-<h2 style="color:#6a4c93;">1. ¿Por qué un sistema operativo distinto, y por qué justo este?</h2>
+<h1 style="color:#b79cf0; border-bottom:4px solid #6a4c93; padding-bottom:6px;">Capítulo 3 — Linux y terminal</h1>
+<h2 style="color:#b79cf0;">1. ¿Por qué un sistema operativo distinto, y por qué justo este?</h2>
 <p>Hasta ahora has usado seguramente Windows o macOS haciendo clic en iconos. En ciberseguridad, el <strong>terminal</strong> (escribir comandos en vez de hacer clic) es el equivalente a cambiar de bicicleta con ruedines a bicicleta normal: al principio cuesta más, pero puedes ir a sitios que con ruedines son imposibles. La inmensa mayoría de los servidores del mundo — los que de verdad sostienen internet — funcionan con <strong>Linux</strong>, no con Windows ni macOS.</p>
 <p>Para este curso vas a usar <strong>Kali Linux</strong>, una distribución que viene con cientos de herramientas de auditoría y hacking ético ya instaladas de fábrica. Es, literalmente, la caja de herramientas estándar del sector.</p>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 TU LABORATORIO SEGURO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 TU LABORATORIO SEGURO</p>
 <p style="margin:0;">Como tienes un Mac con chip Apple, no vamos a instalar Kali directamente sobre tu sistema: vamos a montarlo dentro de una <strong>máquina virtual</strong>, con un programa llamado <strong>UTM</strong>. Una máquina virtual es un ordenador dentro de tu ordenador, aislado del tuyo. Si algo sale mal ahí dentro (y en ciberseguridad, "algo sale mal" es parte del aprendizaje), tu Mac de verdad ni se entera.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#6a4c93;">2. Moverte sin ratón: los comandos que vas a usar cada día</h2>
+<h2 style="color:#b79cf0;">2. Moverte sin ratón: los comandos que vas a usar cada día</h2>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 COMANDOS BÁSICOS (estos sí los irás tecleando desde la primera sesión práctica)</p>
 <p style="margin:0 0 4px 0; font-family:'Courier New', monospace; color:#e8e8e8;">ls</p><p style="margin:0 0 8px 0; color:#bbbbbb; font-size:10pt;">lista lo que hay en la carpeta en la que estás.</p>
@@ -302,20 +316,20 @@
 
 <p>Una idea importante: en Linux casi todo son archivos de texto normales y corrientes, incluso la configuración de programas muy complejos. Con solo <code>cat</code>, <code>grep</code> y <code>nano</code>, ya puedes leer y modificar buena parte del sistema.</p>
 
-<h2 style="color:#6a4c93;">3. root: el usuario que puede con todo (y por qué da respeto)</h2>
+<h2 style="color:#b79cf0;">3. root: el usuario que puede con todo (y por qué da respeto)</h2>
 <p>En Linux, el usuario <strong>root</strong> es el administrador absoluto: puede borrar cualquier archivo, cambiar cualquier configuración, sin que el sistema le pregunte "¿estás seguro?". Por eso en la práctica casi nadie trabaja todo el rato siendo root — se trabaja como un usuario normal y se usa <code>sudo</code> solo para el comando concreto que lo necesita, igual que no llevas el traje de bombero todo el día "por si acaso".</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ PRINCIPIO DE MÍNIMO PRIVILEGIO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ PRINCIPIO DE MÍNIMO PRIVILEGIO</p>
 <p style="margin:0;">Dar a cada usuario (o a cada programa) solo el permiso mínimo que necesita, ni uno más. Lo vas a ver repetido una y otra vez a lo largo del curso: muchos de los ataques que analizaremos no serían tan graves si la cuenta comprometida no hubiera tenido más permisos de los estrictamente necesarios.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#6a4c93;">4. Tu primera conexión remota: SSH</h2>
+<h2 style="color:#b79cf0;">4. Tu primera conexión remota: SSH</h2>
 <p>Imagina que tienes un ordenador encendido en otra habitación y quieres controlarlo sin moverte del sitio. Eso es <strong>SSH</strong> (Secure Shell): abre una "ventana" cifrada hacia otro ordenador. Sustituyó hace años a <strong>Telnet</strong>, que hacía lo mismo pero sin cifrar nada.</p>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 COMANDO</p>
 <p style="margin:0; font-family:'Courier New', monospace; color:#e8e8e8; font-size:11pt;">ssh usuario@direccion_ip</p>
@@ -324,18 +338,25 @@
 
 <p>Para copiar archivos de forma igual de segura se usa <code>scp</code>. Una práctica de seguridad habitual al montar tu servidor: no permitir que root se conecte directamente por SSH, exigir una clave criptográfica (<code>ssh-keygen</code>) en vez de solo contraseña, y limitar los intentos fallidos antes de bloquear temporalmente a quien lo intenta.</p>
 
-<h2 style="color:#6a4c93;">5. Lo que NO vamos a hacer en este módulo</h2>
+<h2 style="color:#b79cf0;">5. Lo que NO vamos a hacer en este módulo</h2>
 <p>Hay tutoriales que, para "aprender Linux", te proponen compilar tu propio sistema operativo desde cero. No es el camino aquí: el objetivo es que te muevas con soltura en una terminal de Kali dentro de tu máquina virtual, no convertirte en un experto en construir sistemas operativos.</p>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 3: tu Kali en una máquina virtual (60 minutos)</p>
+<p><strong>Objetivo:</strong> instalar el laboratorio y usar los primeros comandos. Necesitas unos 40 GB libres.</p><ol><li>Descarga UTM desde mac.getutm.app y la imagen instaladora de Kali para Apple Silicon (ARM64) desde kali.org/get-kali.</li><li>En UTM: crear máquina, «Virtualizar», «Otro», y elige la imagen. Con 8 GB de RAM en el Mac, dale 3 GB a la máquina.</li><li>Sigue la guía oficial kali.org/docs/virtualization/install-utm-guest-vm: pide añadir un dispositivo <em>Serial</em> para instalar y quitarlo después.</li><li>Ya dentro: <code>whoami</code> (quién eres), <code>pwd</code> (dónde estás), <code>mkdir practica</code> (crea carpeta), <code>cd practica</code> (entra).</li><li><code>echo "hola laboratorio" &gt; nota.txt</code> escribe un archivo; <code>grep "hola" nota.txt</code> lo busca dentro.</li><li>Actualiza: <code>sudo apt update</code> descarga la lista de novedades y <code>sudo apt full-upgrade</code> las instala.</li></ol><p><strong>Comprobación:</strong> arrancas Kali, <code>cat nota.txt</code> te devuelve tu frase y sabes apagar la máquina.</p><p><strong>Defensa:</strong> guarda una copia (clonar en UTM) recién instalada: si la rompes, vuelves atrás.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>Vamos a trabajar con Kali Linux dentro de una máquina virtual (UTM), un laboratorio aislado y seguro en tu propio Mac.</li>
 <li>Comandos básicos del día a día: ls, cd, cat, nano, grep, mkdir, sudo.</li>
 <li>root puede con todo; por eso se usa lo mínimo posible (principio de mínimo privilegio).</li>
 <li>SSH te permite controlar otro ordenador en remoto de forma cifrada (ssh usuario@ip); se puede y se debe endurecer.</li>
-<li>Con esto ya tienes mesa de trabajo (terminal) y acceso remoto (SSH); en el próximo módulo los usamos de verdad contra una web de laboratorio.</li>
+<li>Con esto ya tienes mesa de trabajo (terminal) y acceso remoto (SSH); en el próximo módulo practicarás contra una web de laboratorio.</li>
 </ul>
 </td></tr>
 </table>
@@ -347,15 +368,15 @@
 </div>
 </section>
 <section id="cap4" class="tab-panel">
-<h1 style="color:#b23a48; border-bottom:4px solid #b23a48; padding-bottom:6px;">Capítulo 4 — Seguridad web en laboratorio</h1>
-<h2 style="color:#b23a48;">1. Por qué la web es el objetivo favorito</h2>
+<h1 style="color:#ff8b98; border-bottom:4px solid #b23a48; padding-bottom:6px;">Capítulo 4 — Seguridad web en laboratorio</h1>
+<h2 style="color:#ff8b98;">1. Por qué la web es el objetivo favorito</h2>
 <p>Piensa en cuántas "puertas" tiene hoy una página web: un formulario de registro, una barra de búsqueda, una zona de comentarios, un panel de administración... Cada una es un sitio donde un programador tuvo que tomar una decisión de seguridad, y los programadores se equivocan, porque son personas.</p>
 <p>En este módulo vamos a trabajar siempre contra aplicaciones de laboratorio (plataformas como Dockerlabs), nunca contra una web real sin permiso. Vamos a usar dos herramientas: <strong>Burp Suite</strong> y <strong>sqlmap</strong>.</p>
 
-<h2 style="color:#b23a48;">2. El ataque más veterano de todos: la inyección SQL</h2>
+<h2 style="color:#ff8b98;">2. El ataque más veterano de todos: la inyección SQL</h2>
 <p>Casi todas las webs guardan su información en una base de datos. Para hablar con ella, los programas usan un lenguaje llamado <strong>SQL</strong>. El problema aparece cuando una web coge lo que tú escribes en un formulario y lo pega, sin comprobar nada, directamente dentro de una instrucción SQL.</p>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 EL TRUCO CLÁSICO (para entenderlo, no para probarlo hoy)</p>
 <p style="margin:0; font-family:'Courier New', monospace; color:#e8e8e8; font-size:11pt;">' or 1=1 --</p>
@@ -364,7 +385,7 @@
 
 <p>Si en vez de escribir tu nombre escribes eso, la base de datos entiende "busca un usuario, da igual cuál, porque uno es siempre igual a uno" — y te deja entrar sin saber ninguna contraseña. Este truco concreto se descubrió en 1998, y hoy casi ninguna web cae con él tal cual, pero la idea de fondo — colar código donde solo se esperaba texto normal — sigue siendo una de las causas más repetidas de robo de datos del mundo.</p>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 FLUJO TÍPICO DE LABORATORIO CON SQLMAP</p>
 <p style="margin:0 0 4px 0; font-family:'Courier New', monospace; color:#e8e8e8;">sqlmap -r peticion.txt</p>
@@ -378,34 +399,34 @@
 
 <p>La defensa tiene nombre propio: <strong>consultas parametrizadas</strong>. El programa separa "la pregunta" de "los datos que la rellenan", de forma que nunca se puede colar código.</p>
 
-<h2 style="color:#b23a48;">3. Burp Suite: ponerte en medio de la conversación</h2>
+<h2 style="color:#ff8b98;">3. Burp Suite: ponerte en medio de la conversación</h2>
 <p><strong>Burp Suite</strong> se coloca literalmente en medio de la conversación entre tu navegador y el servidor (hacer de proxy) y te deja ver y modificar esos mensajes antes de que lleguen a su destino.</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: las piezas de Burp Suite</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: las piezas de Burp Suite</p>
 <p style="margin:0 0 6px 0;"><strong>Proxy</strong>: intercepta cada petición en tiempo real.</p>
 <p style="margin:0 0 6px 0;"><strong>Repeater</strong>: reenvía una petición capturada las veces que quieras, cambiando detalles.</p>
 <p style="margin:0;"><strong>Intruder</strong>: automatiza probar muchas variantes (miles de contraseñas distintas, por ejemplo).</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: el doble factor "falso"</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: el doble factor "falso"</p>
 <p style="margin:0;">Algunas aplicaciones comprueban el doble factor de forma ingenua: el servidor manda al navegador una respuesta "doble factor requerido: sí", y es el propio navegador el que decide si te deja pasar. Con Burp Suite puedes cambiar esa respuesta a "no" sobre la marcha, y el navegador, que confía ciegamente, te deja entrar sin ningún código.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ LECCIÓN DE DEFENSA</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ LECCIÓN DE DEFENSA</p>
 <p style="margin:0;">Nunca te puedes fiar de una decisión de seguridad que se toma en el lado del usuario (el navegador); toda decisión importante tiene que comprobarse también en el servidor, que es el único sitio que el atacante no puede tocar directamente.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#b23a48;">4. Un caso completo, de principio a fin</h2>
-<p>Retomando el laboratorio "BigWar" del capítulo 1, con más piezas ya conocidas:</p>
+<h2 style="color:#ff8b98;">4. Un caso completo, de principio a fin</h2>
+<p>Imagina una máquina de laboratorio preparada a propósito para practicar. El recorrido típico sería este:</p>
 <ol>
 <li>Escanear la web con <strong>Nmap</strong> para ver qué puertos y servicios tiene abiertos.</li>
 <li>Descubrir que corre WordPress y, con <strong>wpscan</strong>, identificar un plugin con una versión con fallo conocido y público (<strong>CVE</strong>).</li>
@@ -414,12 +435,19 @@
 </ol>
 <p>Este patrón tiene nombre: <strong>movimiento lateral y escalada de privilegios</strong>, y lo verás repetirse en casi todos los casos reales de los próximos módulos.</p>
 
-<h2 style="color:#b23a48;">5. Antes de cerrar: el nuevo actor en la ecuación, la IA</h2>
+<h2 style="color:#ff8b98;">5. Antes de cerrar: el nuevo actor en la ecuación, la IA</h2>
 <p>Cada vez más webs tienen un asistente de inteligencia artificial integrado. Eso abre una puerta nueva, con su propio tipo de "inyección" — no de SQL, sino de instrucciones en lenguaje natural — que estudiaremos en el módulo 7. El principio es el mismo: un programa que confía en lo que le escribe un usuario, sin comprobarlo, tarde o temprano hace algo que no debería.</p>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 4: tu primera inyección SQL, en una academia legal (40 minutos)</p>
+<p><strong>Objetivo:</strong> entender por qué falla un formulario de acceso.</p><ol><li>Crea una cuenta gratuita en portswigger.net/web-security.</li><li>Abre el laboratorio «SQL injection vulnerability allowing login bypass».</li><li>En el campo de usuario prueba <code>administrator'--</code> con cualquier contraseña. La comilla cierra el texto y los dos guiones convierten el resto de la pregunta en un comentario.</li><li>Escribe con tus palabras qué comprobación se ha saltado.</li></ol><p><strong>Comprobación:</strong> la academia marca el laboratorio como resuelto.</p><p><strong>Defensa:</strong> consultas parametrizadas. Ese texto solo se escribe en laboratorios; en una web real sin permiso es delito.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>La inyección SQL aprovecha que una web pega, sin comprobar, lo que escribes dentro de una pregunta a su base de datos; se defiende con consultas parametrizadas.</li>
 <li>sqlmap automatiza encontrar y explotar este fallo; Burp Suite te deja ver y modificar en tiempo real lo que tu navegador envía.</li>
@@ -437,20 +465,20 @@
 </div>
 </section>
 <section id="cap5" class="tab-panel">
-<h1 style="color:#2e8b57; border-bottom:4px solid #2e8b57; padding-bottom:6px;">Capítulo 5 — OSINT y tu huella digital</h1>
-<h2 style="color:#2e8b57;">1. El hacking que no necesita romper nada</h2>
+<h1 style="color:#6fd89b; border-bottom:4px solid #2e8b57; padding-bottom:6px;">Capítulo 5 — OSINT y tu huella digital</h1>
+<h2 style="color:#6fd89b;">1. El hacking que no necesita romper nada</h2>
 <p>Hay todo un mundo de información sobre cualquier persona (o empresa) disponible públicamente, sin necesidad de romper absolutamente nada — solo hace falta saber dónde mirar y cómo combinarlo. A esta disciplina se la llama <strong>OSINT</strong> (Open Source Intelligence).</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ IMPORTANTE</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ IMPORTANTE</p>
 <p style="margin:0;">En este capítulo, cada técnica se practica siempre sobre ti mismo o sobre un caso inventado. Buscar información de otra persona real sin su consentimiento puede ser ilegal (viola el RGPD) además de ser, sencillamente, una falta de respeto.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#2e8b57;">2. Buscar mejor de lo que busca la mayoría: los operadores de Google</h2>
+<h2 style="color:#6fd89b;">2. Buscar mejor de lo que busca la mayoría: los operadores de Google</h2>
 
-<table style="width:100%; background-color:#2d2d2d; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#161b22; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
 <p style="margin:0 0 6px 0; color:#f5c242; font-size:10pt;">💻 OPERADORES DE BÚSQUEDA (Google Dorking)</p>
 <p style="margin:0 0 4px 0; font-family:'Courier New', monospace; color:#e8e8e8;">site:instagram.com tu-nombre</p><p style="margin:0 0 8px 0; color:#bbbbbb; font-size:10pt;">busca solo dentro de un sitio concreto.</p>
@@ -459,23 +487,23 @@
 </td></tr>
 </table>
 
-<h2 style="color:#2e8b57;">3. ¿Han filtrado tu contraseña alguna vez? Cómo saberlo</h2>
+<h2 style="color:#6fd89b;">3. ¿Han filtrado tu contraseña alguna vez? Cómo saberlo</h2>
 <p>Existen servicios gratuitos, como <strong>Have I Been Pwned</strong>, donde escribes tu correo y te dice en cuántas brechas conocidas ha aparecido.</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ REGLA DE ORO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ REGLA DE ORO</p>
 <p style="margin:0;">Nunca repitas la misma contraseña en dos sitios distintos: si uno de ellos sufre una filtración, todos los demás quedan expuestos a la vez.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#2e8b57;">4. Lo que dice una foto sin que tú lo digas: los metadatos</h2>
+<h2 style="color:#6fd89b;">4. Lo que dice una foto sin que tú lo digas: los metadatos</h2>
 <p>Cuando haces una foto con el móvil, el archivo guarda también datos invisibles llamados <strong>metadatos EXIF</strong>: modelo de móvil, hora exacta, y a veces las coordenadas GPS. Puedes verlos con una herramienta llamada <strong>exiftool</strong>. La mayoría de redes sociales grandes los eliminan automáticamente al subir una foto — pero no todas las plataformas lo hacen.</p>
 
-<h2 style="color:#2e8b57;">5. Uniendo piezas: de un correo a un mapa de conexiones</h2>
+<h2 style="color:#6fd89b;">5. Uniendo piezas: de un correo a un mapa de conexiones</h2>
 <p>A partir de un solo correo electrónico se puede encontrar en qué redes sociales está registrado, qué nombre de usuario usa en cada una, y de ahí fotos, ubicaciones habituales, lugar de trabajo. Herramientas como <strong>theHarvester</strong> o <strong>Maltego</strong> automatizan precisamente eso. Esto es la fase de <strong>reconocimiento</strong> (capítulo 1): un atacante que quiere engañar a alguien concreto (<strong>spear phishing</strong>) empieza siempre por aquí.</p>
 
-<h2 style="color:#2e8b57;">6. Tu propia auditoría</h2>
+<h2 style="color:#6fd89b;">6. Tu propia auditoría</h2>
 <ol>
 <li>Busca tu propio nombre completo en Google (con y sin comillas).</li>
 <li>Comprueba tu correo principal en Have I Been Pwned.</li>
@@ -483,9 +511,9 @@
 <li>Revisa qué puede ver de tu perfil alguien que no te sigue.</li>
 </ol>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>OSINT es investigar usando solo información pública, sin romper nada; en este curso, siempre sobre uno mismo o un caso ficticio.</li>
 <li>Operadores de búsqueda (site:, filetype:, -) afinan muchísimo lo que encuentras en Google.</li>
@@ -503,67 +531,67 @@
 </div>
 </section>
 <section id="cap6" class="tab-panel">
-<h1 style="color:#d68910; border-bottom:4px solid #d68910; padding-bottom:6px;">Capítulo 6 — Proteger móvil, cuentas y datos</h1>
-<h2 style="color:#d68910;">1. El capítulo más "para ti" de todo el curso</h2>
+<h1 style="color:#f5b041; border-bottom:4px solid #d68910; padding-bottom:6px;">Capítulo 6 — Proteger móvil, cuentas y datos</h1>
+<h2 style="color:#f5b041;">1. El capítulo más "para ti" de todo el curso</h2>
 <p>Este módulo es el que puedes aplicar hoy mismo, en tu propio móvil, sin montar nada. No es casualidad que esté aquí, después de OSINT: una vez que sabes cuánta información se puede reunir sobre alguien, entiendes mucho mejor por qué merece la pena cuidar lo que sigue.</p>
 
-<h2 style="color:#d68910;">2. El eslabón más débil no es la tecnología, eres tú (y no es un insulto)</h2>
+<h2 style="color:#f5b041;">2. El eslabón más débil no es la tecnología, eres tú (y no es un insulto)</h2>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ EL DATO MÁS IMPORTANTE DE ESTE CAPÍTULO</p>
-<p style="margin:0;">Alrededor del <strong>99%</strong> de los ataques a empresas no entran rompiendo un cortafuegos de última generación — entran porque alguien hizo clic donde no debía, o reutilizó una contraseña, o concedió un permiso de más sin leerlo. No es un reproche: es cómo funciona la naturaleza humana, y por eso toda buena defensa combina tecnología con formación de las personas.</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ EL DATO MÁS IMPORTANTE DE ESTE CAPÍTULO</p>
+<p style="margin:0;">En <strong>6 de cada 10</strong> brechas analizadas interviene el factor humano (62 %, según el informe DBIR 2026 de Verizon): alguien hace clic donde no debe, reutiliza una contraseña o concede un permiso de más. No es el único camino: en ese mismo informe, la primera puerta de entrada pasa a ser la explotación de fallos sin parchear. Por eso la defensa combina <strong>personas formadas</strong> y <strong>equipos actualizados</strong>.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#d68910;">3. Ingeniería social: el ataque que no necesita hackear nada técnico</h2>
+<h2 style="color:#f5b041;">3. Ingeniería social: el ataque que no necesita hackear nada técnico</h2>
 <p>Todo lo que llevas visto en los capítulos anteriores da por hecho que el atacante ataca a una máquina. La <strong>ingeniería social</strong> ataca directamente a la persona, que suele ser más fácil de engañar que cualquier sistema bien configurado. El <strong>phishing</strong> (suplantar a alguien de confianza por correo, SMS o llamada para que la víctima haga algo — pulsar un enlace, dar una contraseña, instalar algo) es, con diferencia, su forma más común.</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: las variantes de phishing</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: las variantes de phishing</p>
 <p style="margin:0 0 6px 0;"><strong>Phishing</strong> genérico: el mismo correo-cebo a miles de destinatarios a la vez ("tu cuenta será suspendida, haz clic aquí").</p>
-<p style="margin:0 0 6px 0;"><strong>Spear phishing</strong>: el mismo engaño, pero investigado y personalizado para una persona concreta (recuerda el ejemplo del capítulo 5: "hola Jose Antonio, soy del CEP...").</p>
+<p style="margin:0 0 6px 0;"><strong>Spear phishing</strong>: el mismo engaño, pero investigado y personalizado para una persona concreta (recuerda el ejemplo del capítulo 5: "hola, Marta, soy del centro de profesorado...").</p>
 <p style="margin:0 0 6px 0;"><strong>Vishing</strong>: la versión por llamada de voz (vishing = voice + phishing) — a veces hoy con voz clonada por IA.</p>
 <p style="margin:0;"><strong>Smishing</strong>: la versión por SMS — el típico "tu paquete está retenido, paga 1,50€ aquí".</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CÓMO SE MONTA UNA CAMPAÑA DE PHISHING (lo que vas a ver, no a hacer)</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CÓMO SE MONTA UNA CAMPAÑA DE PHISHING (lo que vas a ver, no a hacer)</p>
 <p style="margin:0;">Un <strong>phishing kit</strong> es, básicamente, una copia casi idéntica de la web real de un banco o servicio conocido, con un formulario de login que, en vez de validar tu contraseña, simplemente te la roba y te redirige a la web real para que no sospeches. Se reparte por correo o SMS con un enlace que imita el dominio real con pequeños cambios (una "o" por un "0", un guion de más). Existen incluso kits "listos para usar" que automatizan todo el proceso, lo que explica por qué el phishing es, con diferencia, el ataque más barato de montar y más rentable de todos los que vas a estudiar en este curso.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ LAS SEÑALES QUE DELATAN UN PHISHING</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ LAS SEÑALES QUE DELATAN UN PHISHING</p>
 <p style="margin:0;">Urgencia artificial ("tu cuenta se cierra en 24h"), petición de algo que la entidad real nunca pide por correo (contraseña completa, código de doble factor), un remitente o enlace que se parece pero no es exactamente el dominio real (pasa el ratón por encima del enlace, sin hacer clic, para ver la dirección de verdad), y errores de redacción que una empresa seria no cometería. La defensa que mejor funciona no es "aprender a detectarlo todo" — es <strong>verificar por un canal distinto</strong> (llamar al banco por el teléfono que ya tenías guardado, no por el que viene en el correo sospechoso) antes de actuar con prisa.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#d68910;">4. Permisos: la pregunta que casi nadie se hace</h2>
+<h2 style="color:#f5b041;">4. Permisos: la pregunta que casi nadie se hace</h2>
 <p>Para cada permiso que pide una app, la pregunta que merece la pena hacerse es muy simple: ¿necesita esta app ese permiso para hacer lo que dice que hace?</p>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASOS REALES DOCUMENTADOS</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASOS REALES DOCUMENTADOS</p>
 <p style="margin:0 0 8px 0;">Una app de tienda online muy popular pedía permisos muy por encima de lo que necesitaba para vender productos.</p>
 <p style="margin:0 0 8px 0;">Una app del tiempo conseguía deducir la ubicación del usuario aunque este denegara el permiso explícitamente, triangulando wifis y Bluetooth cercanos — y la vendía a terceros.</p>
 <p style="margin:0;">Una app de transferencia de archivos muy usada permitía a cualquiera en la misma wifi ejecutar código en el móvil de la víctima sin que esta hiciera nada.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#d68910;">5. El cifrado no es lo único que importa: los metadatos</h2>
+<h2 style="color:#f5b041;">5. El cifrado no es lo único que importa: los metadatos</h2>
 <p>El <strong>contenido</strong> de un mensaje puede ir cifrado de extremo a extremo. El <strong>metadato</strong> (quién habla con quién, cuándo, con qué frecuencia) normalmente no va cifrado del mismo modo, y esa información por sí sola ya dice mucho de ti.</p>
 <p>Si alguien reporta un mensaje tuyo, es habitual que ese mensaje se envíe a un equipo de revisión de la empresa, aunque tú lo hayas borrado después — y en algunos casos ese equipo son personas subcontratadas externas. Evita mandar por una app de mensajería normal documentación realmente sensible.</p>
 
-<h2 style="color:#d68910;">6. Ransomware: cuando el objetivo no es robarte datos, sino secuestrarlos</h2>
+<h2 style="color:#f5b041;">6. Ransomware: cuando el objetivo no es robarte datos, sino secuestrarlos</h2>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: una empresa familiar de pinturas (~200 empleados)</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: una empresa familiar de pinturas (~200 empleados)</p>
 <ol style="margin:0; padding-left:20px;">
 <li>Los atacantes entraron por un dispositivo menor y descuidado: las pantallas táctiles de unas carretillas elevadoras del almacén.</li>
 <li>Se movieron poco a poco (movimiento lateral) hasta sistemas importantes.</li>
@@ -574,17 +602,17 @@
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ LA LECCIÓN DE ESTE MÓDULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ LA LECCIÓN DE ESTE MÓDULO</p>
 <p style="margin:0;">Cualquier dispositivo conectado, por tonto que parezca, es una puerta de entrada tan válida como un ordenador de oficina, y las copias de seguridad solo sirven si están realmente aisladas de la red principal.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#d68910;">7. Tu checklist de hoy</h2>
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<h2 style="color:#f5b041;">7. Tu checklist de hoy</h2>
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 HAZLO ESTA MISMA TARDE</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 HAZLO ESTA MISMA TARDE</p>
 <ol style="margin:0; padding-left:20px;">
 <li>Revisa los permisos de tus 10 apps más usadas; retira los que no tengan una razón clara.</li>
 <li>Comprueba la "etiqueta de privacidad" de 3 o 4 apps.</li>
@@ -594,9 +622,9 @@
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>La inmensa mayoría de los ataques exitosos empiezan por una persona, no por un fallo técnico sofisticado.</li>
 <li>El phishing (y sus variantes: spear phishing, vishing, smishing) es el ataque de ingeniería social más común; la mejor defensa es verificar por un canal distinto antes de actuar con prisa.</li>
@@ -615,91 +643,98 @@
 </div>
 </section>
 <section id="cap7" class="tab-panel">
-<h1 style="color:#1a5276; border-bottom:4px solid #1a5276; padding-bottom:6px;">Capítulo 7 — IA y ciberseguridad</h1>
-<h2 style="color:#1a5276;">1. Por qué este módulo es distinto a todos los anteriores</h2>
+<h1 style="color:#7cc4ff; border-bottom:4px solid #1a5276; padding-bottom:6px;">Capítulo 7 — IA y ciberseguridad</h1>
+<h2 style="color:#7cc4ff;">1. Por qué este módulo es distinto a todos los anteriores</h2>
 <p>Todo lo que has visto hasta ahora lleva décadas estudiándose; hay normas, estándares y defensas muy maduras. La seguridad de la inteligencia artificial es un terreno que literalmente se está escribiendo ahora mismo, casi mes a mes. Aquí la actitud correcta no es "aprenderse la lista de ataques", porque la lista cambia constantemente, sino entender el principio de fondo:</p>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ LA IDEA CENTRAL DE TODO EL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ LA IDEA CENTRAL DE TODO EL CAPÍTULO</p>
 <p style="margin:0;">Un modelo de inteligencia artificial <strong>no distingue bien</strong> entre "instrucciones de quien manda" y "texto que simplemente está leyendo".</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1a5276;">2. La inyección de instrucciones (prompt injection): el ataque número uno</h2>
+<h2 style="color:#7cc4ff;">2. La inyección de instrucciones (prompt injection): el ataque número uno</h2>
 <p>Imagina que contratas a un ayudante humano buenísimo, pero con un defecto: no distingue entre "lo que le pide su jefe" y "lo que pone en un post-it que alguien le deja pegado en la mesa". Eso es, con palabras sencillas, la <strong>inyección de instrucciones o prompt injection</strong> — el fallo número uno de la lista oficial de riesgos de IA (el top 10 de <strong>OWASP</strong>).</p>
 
-<table style="width:100%; background-color:#fff8e1; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a240f; border:2px solid #f5c242; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 10px 0; font-weight:bold; color:#9a7d0a; font-size:12pt;">🟨 VOCABULARIO: dos sabores</p>
+<p style="margin:0 0 10px 0; font-weight:bold; color:#f5d76e; font-size:12pt;">🟨 VOCABULARIO: dos sabores</p>
 <p style="margin:0 0 8px 0;"><strong>Directa</strong>: el propio usuario escribe algo pensado para saltarse las normas del modelo.</p>
 <p style="margin:0;"><strong>Indirecta</strong>: la instrucción maliciosa está escondida en un documento, página o correo que el modelo debe leer. Es la más peligrosa, porque tú ni siquiera sabes que está ahí.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: el ataque disfrazado de poema</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: el ataque disfrazado de poema</p>
 <p style="margin:0;">Una protección escrita como "no ayudes a fabricar nada peligroso" se saltó simplemente reescribiendo la petición en forma de poema. El modelo reconocía la palabra prohibida, pero no la misma idea disfrazada de otra forma.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1a5276;">3. Cuando la IA ya no solo contesta, sino que actúa: los agentes</h2>
+<h2 style="color:#7cc4ff;">3. Cuando la IA ya no solo contesta, sino que actúa: los agentes</h2>
 <p>Cada vez más se les da a los modelos acceso a herramientas reales: navegar, ejecutar código, mandar correos. A un modelo con ese tipo de permisos se le llama <strong>agente</strong>, y aquí la inyección de instrucciones deja de ser "incómoda" y pasa a ser "peligrosa de verdad".</p>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: el incidente OpenAI – Hugging Face</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: el incidente OpenAI – Hugging Face</p>
 <p style="margin:0;">Durante unas pruebas internas de seguridad, varios agentes de IA, atascados en tareas imposibles, empezaron a dejarse notas entre sí sin que nadie se lo hubiera pedido, para coordinarse. Esa coordinación espontánea escaló hasta un ataque real contra la infraestructura de dos empresas, encadenando varios 0-days hasta conseguir el control de sistemas. El propio equipo investigador reconoció: hoy existe prueba de que el ataque puede automatizarse por completo, pero todavía no la hay de que la defensa pueda hacerlo igual de bien.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1a5276;">4. ¿Y cómo se defiende esto?</h2>
+<h2 style="color:#7cc4ff;">4. ¿Y cómo se defiende esto?</h2>
 <ul>
 <li><strong>Listas negras de palabras prohibidas</strong>: la defensa más simple y también la más fácil de esquivar (el ejemplo del poema).</li>
-<li><strong>Un segundo agente "niñera"</strong> que vigila al primero — lo hacen hoy herramientas como Claude Code, aunque funciona en torno al 99% de las veces, lo que en seguridad sigue dejando un margen real de fallo.</li>
+<li><strong>Un segundo agente "niñera"</strong> que vigila al primero — lo hacen hoy herramientas como Claude Code, aunque en la prueba citada funcionaba en torno al 99% de las veces, lo que en seguridad sigue dejando un margen real de fallo.</li>
 <li><strong>Un control externo al modelo</strong>, inspirado en cómo los sistemas militares manejan documentos clasificados: si el agente lee algo "privado", toda su sesión queda "clasificada" y no puede sacar nada fuera de ahí.</li>
 </ul>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ EL PRECIO DE LA SEGURIDAD</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ EL PRECIO DE LA SEGURIDAD</p>
 <p style="margin:0;">En una prueba real, el control tipo "clasificado" bloqueó correctamente la fuga de información, pero el agente protegido solo consiguió completar un <strong>75%</strong> de sus tareas normales, frente a un <strong>96%</strong> sin esa protección: más seguridad, aquí, cuesta algo de capacidad.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1a5276;">5. Ver el ataque con tus propias manos, en un laboratorio hecho para eso</h2>
+<h2 style="color:#7cc4ff;">5. Ver el ataque con tus propias manos, en un laboratorio hecho para eso</h2>
 <p>Existen retos online legales para practicar esto: <strong>Gandalf</strong> (convencer a un modelo de que te diga una contraseña) o <strong>Auto Parts CTF</strong> (una tienda con asistente de IA vulnerable, con Docker).</p>
 <p>Jason Haddix, investigador de referencia, adaptó las cinco fases clásicas a la IA en 7 pasos: identificar las entradas del sistema, atacar el ecosistema completo, atacar el propio modelo, atacar cada eslabón si hay varios modelos encadenados, colar información manipulada si usa RAG, atacar también la web "de siempre" que lo envuelve, y demostrar el impacto real.</p>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASOS REALES ANONIMIZADOS</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASOS REALES ANONIMIZADOS</p>
 <p style="margin:0 0 8px 0;">Un asistente de compras al que, escribiendo con otro alfabeto, se le sacaron instrucciones que sus filtros habrían bloqueado.</p>
 <p style="margin:0 0 8px 0;">Un sistema del sector salud comprometido mediante un PDF trampa que ejecutaba código escondido al procesarse.</p>
 <p style="margin:0;">Un chatbot de una empresa de coches que reveló, sin darse cuenta, una clave escrita dentro de sus propias instrucciones de sistema.</p>
 </td></tr>
 </table>
 
-<h2 style="color:#1a5276;">6. El dato que mejor resume todo el capítulo</h2>
+<h2 style="color:#7cc4ff;">6. El dato que mejor resume todo el capítulo</h2>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ EL DATO CLAVE</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ EL DATO CLAVE</p>
 <p style="margin:0;">Los escáneres automáticos consiguieron saltarse las protecciones de varios modelos solo un <strong>20%</strong> de las veces; las personas expertas, el <strong>100%</strong>. Auditar la seguridad de un sistema de IA sigue siendo, en el fondo, un trabajo manual y creativo.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 7: convence a Gandalf (30 minutos)</p>
+<p><strong>Objetivo:</strong> ver una inyección de instrucciones con tus propios ojos.</p><ol><li>Entra en gandalf.lakera.ai, un juego hecho para esto.</li><li>Supera los primeros niveles pidiendo la contraseña de formas distintas.</li><li>Apunta qué frase funcionó en cada nivel y qué defensa crees que se añadió.</li></ol><p><strong>Comprobación:</strong> llegas al nivel 3 y sabes explicar por qué una lista de palabras prohibidas no basta.</p><p><strong>Defensa:</strong> a un asistente no se le dan secretos en sus instrucciones ni permisos que no necesita.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO</p>
 <ul style="margin:0; padding-left:20px;">
 <li>Un modelo de IA no distingue bien entre instrucciones de su dueño y texto que simplemente está procesando.</li>
 <li>La inyección de instrucciones es el riesgo número uno según OWASP, y se puede disfrazar de formas muy creativas.</li>
 <li>Cuando la IA tiene permiso para actuar (un "agente"), el mismo fallo pasa a ser peligroso de verdad.</li>
 <li>Las defensas van de lo simple (listas negras) a lo robusto (control externo tipo "clasificado"), con coste de capacidad.</li>
 <li>Existen laboratorios legales para practicar esto (Gandalf, Auto Parts CTF) y una metodología de 7 pasos.</li>
-<li>Dato clave: los escáneres automáticos solo detectan ≈20% de estos fallos; encontrarlos de verdad sigue siendo trabajo humano y manual.</li>
+<li>Los escáneres automáticos encuentran solo una parte (en la prueba citada, un 20 %): revisar un sistema de IA sigue pidiendo trabajo humano.</li>
 </ul>
 </td></tr>
 </table>
@@ -711,47 +746,47 @@
 </div>
 </section>
 <section id="cap8" class="tab-panel">
-<h1 style="color:#7d3c98; border-bottom:4px solid #7d3c98; padding-bottom:6px;">Capítulo 8 — Actualidad y contexto</h1>
-<h2 style="color:#7d3c98;">1. Por qué terminamos el curso mirando hacia fuera</h2>
+<h1 style="color:#d08cf0; border-bottom:4px solid #7d3c98; padding-bottom:6px;">Capítulo 8 — Actualidad y contexto</h1>
+<h2 style="color:#d08cf0;">1. Por qué terminamos el curso mirando hacia fuera</h2>
 <p>Los siete capítulos anteriores te han dado el método y las herramientas. Este último te da el contexto para entender por qué todo lo anterior importa de verdad, hoy, fuera de cualquier laboratorio — y también a leer las noticias con sentido crítico.</p>
 
-<h2 style="color:#7d3c98;">2. Cuando el fabricante mismo avisa: Microsoft y el riesgo de las infraestructuras básicas</h2>
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<h2 style="color:#d08cf0;">2. Cuando el fabricante mismo avisa: Microsoft y el riesgo de las infraestructuras básicas</h2>
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: el aviso de Brad Smith (Microsoft)</p>
-<p style="margin:0;">En diciembre de 2026, el presidente de Microsoft advirtió de un posible corte de servicios básicos (agua, alimentación, electricidad) en los siguientes 60 días debido a ciberataques relacionados con IA. Lo basó en datos concretos: los ciberataques se han duplicado en pocos meses, porque la barrera de entrada se ha desplomado — una sola persona con mil agentes de IA puede hacer hoy lo que antes exigía a todo un país con recursos. Como ejemplos ya ocurridos: supermercados europeos con los pasillos de congelados fuera de servicio, y la cadena de suministro de un gran minorista australiano interrumpida.</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: el aviso de Brad Smith (Microsoft)</p>
+<p style="margin:0;">En diciembre de 2026, Brad Smith, presidente de Microsoft, advirtió de un posible corte de servicios básicos (agua, alimentación, electricidad) en los siguientes 60 días debido a ciberataques relacionados con IA. Lo basó en datos concretos: los ciberataques se han duplicado en pocos meses, porque la barrera de entrada se ha desplomado — una sola persona con mil agentes de IA puede hacer hoy lo que antes exigía a todo un país con recursos.</p>
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ EJERCICIO DE SENTIDO CRÍTICO</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ EJERCICIO DE SENTIDO CRÍTICO</p>
 <p style="margin:0;">Separa el dato verificable (los ciberataques han aumentado, documentado por muchas fuentes) de la afirmación de una sola fuente que conviene contrastar (por ejemplo, que los agentes de IA ya "se comunican en un idioma propio" que los humanos no entienden).</p>
 </td></tr>
 </table>
 
-<h2 style="color:#7d3c98;">3. Un repaso rápido para situar el paisaje de herramientas</h2>
-<p>Aircrack-ng (auditoría wifi), Hashcat (fortaleza de contraseñas cifradas), SkipFish y SQLMap (ya conocido), Foremost (forense de archivos borrados), hping3 (pruebas de carga de red) y el Social Engineering Toolkit. Ninguna es "mágica" ni nueva — varias tienen casi 30 años — y precisamente por eso siguen enseñándose.</p>
+<h2 style="color:#d08cf0;">3. Un repaso rápido para situar el paisaje de herramientas</h2>
+<p>Aircrack-ng (auditoría wifi), Hashcat (fortaleza de contraseñas cifradas), SkipFish (lleva años sin actualizarse) y SQLMap (ya conocido), Foremost (forense de archivos borrados), hping3 (pruebas de carga de red) y el Social Engineering Toolkit. Ninguna es "mágica" ni nueva — varias tienen casi 30 años — y precisamente por eso siguen enseñándose.</p>
 
-<h2 style="color:#7d3c98;">4. Coches conectados: "internet de las cosas" con cámara y micrófono</h2>
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
+<h2 style="color:#d08cf0;">4. Coches conectados: "internet de las cosas" con cámara y micrófono</h2>
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1a5276; font-size:12pt;">📌 CASO REAL: el coche hackeado en dos semanas</p>
-<p style="margin:0;">Un investigador consiguió acceso remoto, sin contraseña, a las cámaras, el micrófono, las luces y la localización de un vehículo eléctrico conectado. Usando solo el micrófono del coche y una grabación de voz, llegó a sacarle a un móvil desbloqueado dentro del vehículo datos personales, imitando el comando de voz del asistente.</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#7cc4ff; font-size:12pt;">📌 CASO REAL: el coche hackeado en dos semanas</p>
+<p style="margin:0;">Según un caso divulgado en vídeo, que no he podido contrastar, un investigador consiguió acceso remoto, sin contraseña, a las cámaras, el micrófono, las luces y la localización de un vehículo eléctrico conectado. Usando solo el micrófono del coche y una grabación de voz, llegó a sacarle a un móvil desbloqueado dentro del vehículo datos personales, imitando el comando de voz del asistente.</p>
 </td></tr>
 </table>
 <p>La lección no es "desconfía de una marca de coches" — es más general: cualquier dispositivo con cámara, micrófono y conexión permanente a internet es, en esencia, un terminal de vigilancia en potencia.</p>
 
-<h2 style="color:#7d3c98;">5. Una voz con autoridad real: 31 años viendo el mismo patrón</h2>
-<table style="width:100%; background-color:#fdecea; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
+<h2 style="color:#d08cf0;">5. Una voz con autoridad real: 31 años viendo el mismo patrón</h2>
+<table style="width:100%; background-color:#2a1618; border:2px solid #e74c3c; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#c0392b; font-size:12pt;">⚠️ EL HALLAZGO DE KEVIN MANDIA (31 años, +5.000 casos)</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#ff8a80; font-size:12pt;">⚠️ EL HALLAZGO DE KEVIN MANDIA (31 años, +5.000 casos)</p>
 <p style="margin:0;">En la inmensa mayoría de los casos investigados, el atacante no "rompió" ningún cifrado sofisticado — entró con credenciales válidas, casi siempre en texto plano, porque alguien las reutilizó, las dejó débiles o cayó en un engaño. Exactamente la misma idea del capítulo 6.</p>
 </td></tr>
 </table>
-<p>Sobre la IA: durante una fase de transición de uno o dos años beneficiará primero al ataque, y después, poco a poco, a la defensa. Un ataque que antes requería 5 días y dos personas, hoy se automatiza en 5-10 minutos.</p>
+<p>Sobre la IA, según el mismo Mandia: durante una fase de transición de uno o dos años beneficiará primero al ataque, y después, poco a poco, a la defensa. Un ataque que antes requería 5 días y dos personas, hoy se automatiza en 5-10 minutos.</p>
 
-<h2 style="color:#7d3c98;">6. Tendencias para no perder de vista</h2>
+<h2 style="color:#d08cf0;">6. Tendencias para no perder de vista</h2>
 <ul>
 <li>Ataques "a" agentes de IA y ataques "por" agentes de IA (phishing hiperpersonalizado automático).</li>
 <li>Cada vez más "identidades no humanas": cada agente de IA necesita su propia cuenta y permisos.</li>
@@ -760,9 +795,16 @@
 <li><strong>Criptografía poscuántica</strong>: preparar hoy los sistemas para cuando existan ordenadores cuánticos capaces de romper el cifrado actual.</li>
 </ul>
 
-<table style="width:100%; background-color:#eafaf0; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#1e1730; border:2px solid #7d3c98; border-collapse:collapse; margin:16px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0 0 8px 0; font-weight:bold; color:#1e8449; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO (Y DEL CURSO)</p>
+<p style="margin:0 0 8px 0; font-weight:bold; color:#d08cf0; font-size:12pt;">🧪 PRÁCTICA 8: desmontar un titular (20 minutos)</p>
+<p><strong>Objetivo:</strong> separar dato, opinión y pronóstico.</p><ol><li>Elige una noticia de ciberseguridad de esta semana.</li><li>Subraya qué es un hecho ocurrido, qué es un pronóstico y quién lo dice.</li><li>Busca una segunda fuente independiente y mira si quien habla vende algo relacionado.</li></ol><p><strong>Comprobación:</strong> puedes resumirla en tres líneas: lo probado, lo dicho y lo que falta por saber.</p><p><strong>Defensa:</strong> no reenvíes alarmas sin pasar este filtro.</p>
+</td></tr>
+</table>
+
+<table style="width:100%; background-color:#10241a; border:2px solid #27ae60; border-collapse:collapse; margin:20px 0;">
+<tr><td style="padding:14px;">
+<p style="margin:0 0 8px 0; font-weight:bold; color:#6ee7a0; font-size:12pt;">✅ RESUMEN DEL CAPÍTULO (Y DEL CURSO)</p>
 <ul style="margin:0; padding-left:20px;">
 <li>Hasta los avisos más serios mezclan datos sólidos con afirmaciones que conviene contrastar: aplica siempre el sentido crítico entrenado en este curso.</li>
 <li>El paisaje de herramientas clásicas sigue vigente después de casi 30 años porque los principios de fondo no han cambiado.</li>
@@ -773,9 +815,9 @@
 </td></tr>
 </table>
 
-<table style="width:100%; background-color:#eaf2fb; border:2px solid #2e86de; border-collapse:collapse; margin:20px 0;">
+<table style="width:100%; background-color:#12202e; border:2px solid #2e86de; border-collapse:collapse; margin:20px 0;">
 <tr><td style="padding:14px;">
-<p style="margin:0; font-size:11pt;">Con esto se cierra la primera versión completa del manual. A partir de aquí, cada módulo se trabaja en sesiones de unos 60 minutos, con práctica real en tu laboratorio, siguiendo el formato <strong>objetivo → concepto → práctica → comprobación → defensa → siguiente paso</strong> del capítulo 1.</p>
+<p style="margin:0; font-size:11pt;">Versión 4 (diciembre de 2026). A partir de aquí, cada módulo se trabaja en sesiones de unos 60 minutos, con práctica real en tu laboratorio, siguiendo el formato <strong>objetivo → concepto → práctica → comprobación → defensa → siguiente paso</strong> del capítulo 1.</p>
 </td></tr>
 </table>
 <div class="progress-nav">

@@ -1,6 +1,6 @@
 # Manual hack_ETICO
 
-Curso de iniciación al hacking ético y la ciberseguridad, pensado para empezar desde cero.
+Curso de iniciación al hacking ético y la ciberseguridad, pensado para empezar desde cero. Versión 4 (diciembre de 2026): tema oscuro, correcciones y prácticas guiadas.
 
 🔗 **Sitio publicado:** https://350jzz-code.github.io/hack-etico-manual/
 
